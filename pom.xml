@@ -11,9 +11,7 @@
 
 	<properties>
 
-		<maven.compiler.source>17</maven.compiler.source>
-		<maven.compiler.target>17</maven.compiler.target>
-		<maven.compiler.compilerVersion>17</maven.compiler.compilerVersion>
+		<maven.compiler.release>17</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 	<dependencies>
@@ -31,8 +29,13 @@
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.13.0</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-jar-plugin</artifactId>
-				<version>2.6</version>
+				<version>3.4.2</version>
 				<configuration>
 					<archive>
 						<manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
@@ -42,7 +45,7 @@
 			<plugin>
 				<groupId>org.apache.felix</groupId>
 				<artifactId>maven-bundle-plugin</artifactId>
-				<version>3.0.1</version>
+				<version>5.1.9</version>
 				<executions>
 					<execution>
 						<phase>process-classes</phase>
@@ -53,8 +56,9 @@
 				</executions>
 				<configuration>
 					<instructions>
-						<Bundle-Vendor>see https://github.com/jgraph/jgraphx)</Bundle-Vendor>
+						<Bundle-Vendor>see https://github.com/jgraph/jgraphx</Bundle-Vendor>
 						<Automatic-Module-Name>com.mxgraph.jgraphx</Automatic-Module-Name>
+						<Main-Class>com.mxgraph.view.mxGraph</Main-Class>
 					</instructions>
 				</configuration>
 			</plugin>
@@ -66,6 +70,17 @@
 					<systemPropertyVariables>
 						<java.awt.headless>true</java.awt.headless>
 					</systemPropertyVariables>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.12.0</version>
+				<configuration>
+					<legacyMode>true</legacyMode>
+					<doclint>none</doclint>
+					<windowtitle>JGraph X ${project.version} API Specification</windowtitle>
+					<doctitle>JGraph X ${project.version} API Specification</doctitle>
 				</configuration>
 			</plugin>
 		</plugins>

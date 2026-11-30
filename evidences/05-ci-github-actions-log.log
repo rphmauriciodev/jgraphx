@@ -1,0 +1,6 @@
+JDK 21	Run actions/setup-java@v4	2026-11-30T02:06:00.4003831Z   java-version: 21
+JDK 21	Run mvn -B test	2026-11-30T02:06:27.7122660Z [INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
+JDK 21	Run mvn -B test	2026-11-30T02:06:27.7145979Z [INFO] BUILD SUCCESS
+JDK 17	Run actions/setup-java@v4	2026-11-30T02:06:00.4196514Z   java-version: 17
+JDK 17	Run mvn -B test	2026-11-30T02:06:24.4700529Z [INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
+JDK 17	Run mvn -B test	2026-11-30T02:06:24.4724858Z [INFO] BUILD SUCCESS

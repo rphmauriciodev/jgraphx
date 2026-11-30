@@ -5,6 +5,27 @@ This project is end of life.
 
 We don't properly support Maven or publish to Maven Central. If that's an issue, use https://github.com/vlsi/jgraphx-publish
 
+Build
+-----
+
+Requires JDK 17 or later and Maven 3.6.3 or later. Sources follow the standard Maven layout (`src/main/java`,
+`src/main/resources`, `src/test/java`).
+
+```bash
+mvn test       # compiles and runs the unit tests
+mvn package    # builds target/jgraphx-4.2.2.jar
+mvn javadoc:javadoc   # API docs in target/reports/apidocs
+```
+
+Running the examples (replaces the former `ant editor` target):
+
+```bash
+mvn package
+javac -cp target/jgraphx-4.2.2.jar -d target/examples $(find examples -name '*.java')
+(cd examples && find . -type f ! -name '*.java' -exec install -D -m644 {} ../target/examples/{} \;)
+java -cp target/jgraphx-4.2.2.jar:target/examples com.mxgraph.examples.swing.GraphEditor
+```
+
 JGraphX is a Java Swing diagramming (graph visualisation) library licensed under the BSD license. Although, the package 
 names use that of 'mxGraph', this library is not called mxGraph. mxGraph is the JavaScript diagramming library - https://github.com/jgraph/mxgraph.
 

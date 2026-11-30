@@ -1,0 +1,23 @@
+# commit 832e3b179 — inventário do build original
+-rw-r--r-- 1 rphmauricio rphmauricio 1798 Nov 29 23:12 pom.xml
+-rw-r--r-- 1 rphmauricio rphmauricio 6556 Nov 29 23:12 build.xml
+-rw-r--r-- 1 rphmauricio rphmauricio 31 Nov 29 23:12 .travis.yml
+-rw-r--r-- 1 rphmauricio rphmauricio 617737 Nov 29 23:12 lib/jgraphx.jar
+
+# pom.xml (properties)
+  <properties>
+  
+   <maven.compiler.source>1.5</maven.compiler.source>
+   <maven.compiler.target>1.5</maven.compiler.target>
+   <maven.compiler.compilerVersion>1.5</maven.compiler.compilerVersion>
+   <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+# .travis.yml
+language: java
+script: ant all
+
+# arquivos *Test*.java:
+0
+# arquivos com @Test:
+0

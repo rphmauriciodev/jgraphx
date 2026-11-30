@@ -1,0 +1,24 @@
+
+✓ master build · 46338749855
+Triggered via push about 6 minutes ago
+
+JOBS
+✓ JDK 21 in 34s (ID 141585120228)
+✓ JDK 17 in 31s (ID 141585120432)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+JDK 21: .github#2
+
+! setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+JDK 21: .github#15
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+JDK 17: .github#2
+
+! setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+JDK 17: .github#15
+
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/rphmauriciodev/jgraphx/actions/runs/46338749855

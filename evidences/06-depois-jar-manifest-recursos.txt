@@ -1,0 +1,34 @@
+# MANIFEST.MF do jar gerado
+Manifest-Version: 1.0
+Created-By: Apache Maven Bundle Plugin 5.1.9
+Build-Jdk-Spec: 25
+Automatic-Module-Name: com.mxgraph.jgraphx
+Bundle-ManifestVersion: 2
+Bundle-Name: jgraphx
+Bundle-SymbolicName: com.mxgraph.jgraphx
+Bundle-Vendor: see https://github.com/jgraph/jgraphx
+Bundle-Version: 4.2.2
+Main-Class: com.mxgraph.view.mxGraph
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=17))"
+Tool: Bnd-6.3.1.202206071316
+
+
+# bytecode (major 61 = Java 17)
+ 202 254 186 190   0   0   0  61
+
+# recursos no jar
+      843  2026-11-29 23:13   com/mxgraph/swing/images/rotate.gif
+      877  2026-11-29 23:13   com/mxgraph/swing/images/collapsed.gif
+      878  2026-11-29 23:13   com/mxgraph/swing/images/expanded.gif
+      276  2026-11-29 23:13   com/mxgraph/swing/images/warning.gif
+      343  2026-11-29 23:13   com/mxgraph/resources/graph_ja.properties
+      691  2026-11-29 23:13   com/mxgraph/resources/graph_ru.properties
+      205  2026-11-29 23:13   com/mxgraph/resources/graph_de.properties
+      188  2026-11-29 23:13   com/mxgraph/resources/graph_nl.properties
+      208  2026-11-29 23:13   com/mxgraph/resources/graph_fr.properties
+      190  2026-11-29 23:13   com/mxgraph/resources/graph_pt.properties
+      200  2026-11-29 23:13   com/mxgraph/resources/graph_es.properties
+      181  2026-11-29 23:13   com/mxgraph/resources/graph_it.properties
+      182  2026-11-29 23:13   com/mxgraph/resources/graph.properties
+      211  2026-11-29 23:13   com/mxgraph/resources/graph_zh.properties
+       53  2026-11-29 23:13   META-INF/maven/com.mxgraph/jgraphx/pom.properties

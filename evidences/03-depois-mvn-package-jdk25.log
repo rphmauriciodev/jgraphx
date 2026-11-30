@@ -1,0 +1,308 @@
+# mvn -B clean package javadoc:javadoc
+openjdk version "25.0.4.1" 2026-08-18
+OpenJDK Runtime Environment (build 25.0.4.1)
+OpenJDK 64-Bit Server VM (build 25.0.4.1, mixed mode, sharing)
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.mxgraph:jgraphx >-------------------------
+[INFO] Building jgraphx 4.2.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jgraphx ---
+[INFO] Deleting /home/rphmauricio/repos/jgraphx/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jgraphx ---
+[INFO] Copying 14 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ jgraphx ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 192 source files with javac [debug release 17] to target/classes
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[70,58] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[92,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[131,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[212,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[310,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[345,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[551,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[694,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[732,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[788,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[861,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[904,90] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[909,78] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[952,90] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[957,78] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[1121,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:[1332,58] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphAnalysis.java:[408,45] Double(double) in java.lang.Double has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphAnalysis.java:[409,45] Double(double) in java.lang.Double has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/model/mxGraphHierarchyModel.java:[444,35] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[234,46] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[286,70] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[305,70] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[344,72] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[552,64] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[842,61] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[937,69] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[1191,64] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:[1358,69] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[80,69] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[103,85] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[124,85] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[152,35] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[202,61] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[203,69] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/hierarchical/stage/mxMedianHybridCrossingReduction.java:[298,77] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxFastOrganicLayout.java:[363,45] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxFastOrganicLayout.java:[481,56] Double(double) in java.lang.Double has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxFastOrganicLayout.java:[485,56] Double(double) in java.lang.Double has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxFastOrganicLayout.java:[490,56] Double(double) in java.lang.Double has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxFastOrganicLayout.java:[494,56] Double(double) in java.lang.Double has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxOrganicLayout.java:[424,52] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxOrganicLayout.java:[1204,54] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxOrganicLayout.java:[1239,55] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1157,30] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1171,32] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1182,27] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1192,30] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1211,28] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1231,30] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1261,28] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1281,30] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[1859,65] Byte(byte) in java.lang.Byte has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[2149,32] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[2158,32] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[2167,32] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[2176,32] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[2419,32] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:[2505,30] deprecated item is not annotated with @Deprecated
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/svg/AbstractParser.java:[123,33] Character(char) in java.lang.Character has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/svg/AbstractParser.java:[123,62] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/svg/AbstractParser.java:[135,68] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/svg/PathParser.java:[162,78] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[INFO] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java: Some input files use or override a deprecated API.
+[INFO] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bundle:5.1.9:manifest (default) @ jgraphx ---
+[INFO] No MANIFEST.MF file found, generating manifest.
+[INFO] Writing manifest: /home/rphmauricio/repos/jgraphx/target/classes/META-INF/MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jgraphx ---
+[INFO] skip non existing resourceDirectory /home/rphmauricio/repos/jgraphx/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ jgraphx ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ jgraphx ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.mxgraph.view.mxGraphTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.434 s -- in com.mxgraph.view.mxGraphTest
+[INFO] Running com.mxgraph.analysis.mxGraphStructureTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.mxgraph.analysis.mxGraphStructureTest
+[INFO] Running com.mxgraph.util.mxResourcesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in com.mxgraph.util.mxResourcesTest
+[INFO] Running com.mxgraph.util.mxStyleUtilsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.mxgraph.util.mxStyleUtilsTest
+[INFO] Running com.mxgraph.util.mxUndoManagerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.mxgraph.util.mxUndoManagerTest
+[INFO] Running com.mxgraph.util.mxGeometryPrimitivesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.mxgraph.util.mxGeometryPrimitivesTest
+[INFO] Running com.mxgraph.io.mxCodecTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 s -- in com.mxgraph.io.mxCodecTest
+[INFO] Running com.mxgraph.layout.hierarchical.mxHierarchicalLayoutTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.mxgraph.layout.hierarchical.mxHierarchicalLayoutTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ jgraphx ---
+[INFO] Building jar: /home/rphmauricio/repos/jgraphx/target/jgraphx-4.2.2.jar
+[INFO] 
+[INFO] >>> javadoc:3.12.0:javadoc (default-cli) > generate-sources @ jgraphx >>>
+[INFO] 
+[INFO] <<< javadoc:3.12.0:javadoc (default-cli) < generate-sources @ jgraphx <<<
+[INFO] 
+[INFO] 
+[INFO] --- javadoc:3.12.0:javadoc (default-cli) @ jgraphx ---
+[WARNING] Javadoc Warnings
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxBase64.java:13: warning: invalid input: '&lt'
+[WARNING] * arrays (&lt 30 bytes). If source/destination is a <code>String</code> this
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/swing/handler/mxCellMarker.java:42: warning: invalid input: '<'
+[WARNING] *   protected Map<String, Object> lastStyle;
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/swing/handler/mxCellMarker.java:80: warning: invalid input: '<'
+[WARNING] *         state.setStyle(new Hashtable<String, Object>(state.getStyle()));
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxCellState.java:487: warning: @param argument "Boolean" is not a parameter name.
+[WARNING] * @param Boolean that specifies if the source or target state should be
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxCompactTreeLayout.java:284: warning: invalid input: '<'
+[WARNING] * Implements <mxGraphLayout.execute>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxCompactTreeLayout.java:284: warning: invalid input: '<'
+[WARNING] * Implements <mxGraphLayout.execute>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxCompactTreeLayout.java:287: warning: invalid input: '<'
+[WARNING] * the tree. Else, <mxGraph.findTreeRoots> will be used to find a suitable
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:3631: warning: invalid input: '<'
+[WARNING] * Sets the bounds of the given cells and fires a <mxEvent.CELLS_RESIZED>
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:2254: warning: invalid input: '<'
+[WARNING] * recursively using <mxGraphModel.cloneCells>. If the terminal of an edge
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:3631: warning: invalid input: '<'
+[WARNING] * Sets the bounds of the given cells and fires a <mxEvent.CELLS_RESIZED>
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:4390: warning: invalid input: '<'
+[WARNING] * <mxEvent.CELL_CONNECTED> while the transaction is in progress.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:4558: warning: invalid input: '<'
+[WARNING] * shortcut to <mxGraphView.currentRoot> in <view>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:4998: warning: invalid input: '<'
+[WARNING] * implementation uses <mxGraphModel.isVisible>. Subclassers can override
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:5015: warning: invalid input: '<'
+[WARNING] * implementation uses <mxGraphModel.isCollapsed>. Subclassers can override
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:5032: warning: invalid input: '<'
+[WARNING] * implementation uses <mxGraphModel.isConnectable>. Subclassers can override
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:5453: warning: invalid input: '<'
+[WARNING] * returns the value stored under <mxConstants.STYLE_IMAGE> in the cell
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:5939: warning: invalid input: '<'
+[WARNING] * This implementation returns true if <mxConstants.STYLE_OVERFLOW> in the
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:56: warning: @param argument "numVertexes" is not a parameter name.
+[WARNING] * @param numVertexes
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:59: warning: @return tag cannot be used in method with void return type.
+[WARNING] public void getNullGraph(mxAnalysisGraph aGraph, int numVertices)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:79: warning: @return tag cannot be used in method with void return type.
+[WARNING] public void getCompleteGraph(mxAnalysisGraph aGraph, int numVertices)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:117: warning: @return tag cannot be used in method with void return type.
+[WARNING] public void getGridGraph(mxAnalysisGraph aGraph, int numColumns, int numRows)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:198: warning: @return tag cannot be used in method with void return type.
+[WARNING] public void getBipartiteGraph(mxAnalysisGraph aGraph, int numVerticesGroup1, int numVerticesGroup2)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:296: warning: @return tag cannot be used in method with void return type.
+[WARNING] public void getCompleteBipartiteGraph(mxAnalysisGraph aGraph, int numVerticesGroup1, int numVerticesGroup2)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:331: warning: @return tag cannot be used in method with void return type.
+[WARNING] public void getKnightGraph(mxAnalysisGraph aGraph, int xDim, int yDim)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:533: warning: @param argument "weights" is not a parameter name.
+[WARNING] * @param weights
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphGenerator.java:1252: warning: @param argument "graph" is not a parameter name.
+[WARNING] * @param graph
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphProperties.java:118: warning: @param argument "isTraverseVisible" is not a parameter name.
+[WARNING] * @param isTraverseVisible
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphStructure.java:108: warning: @param argument "parent" is not a parameter name.
+[WARNING] * @param parent
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphStructure.java:279: warning: @param argument "graph" is not a parameter name.
+[WARNING] * @param graph
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphStructure.java:292: warning: @param argument "graph" is not a parameter name.
+[WARNING] * @param graph
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphStructure.java:535: warning: @param argument "graph" is not a parameter name.
+[WARNING] * @param graph
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphStructure.java:578: warning: @param argument "graph" is not a parameter name.
+[WARNING] * @param graph
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/analysis/mxGraphStructure.java:580: warning: @param argument "properties" is not a parameter name.
+[WARNING] * @param properties
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/shape/mxHtmlTextShape.java:25: warning: invalid input: '<'
+[WARNING] *     protected String createHtmlDocument(Map<String, Object> style, String text)
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/shape/mxHtmlTextShape.java:28: warning: invalid input: '<'
+[WARNING] *           "<style type=\"text/css\">.selectRef { " +
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/canvas/mxICanvas2D.java:229: warning: @param argument "value" is not a parameter name.
+[WARNING] * @param value Hex representation of the color or {@link mxConstants#NONE}.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java:56: warning: invalid input: '<'
+[WARNING] * converted from references. See <mxCodec.getId> and <mxCodec.getObject>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java:56: warning: invalid input: '<'
+[WARNING] * converted from references. See <mxCodec.getId> and <mxCodec.getObject>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java:1004: warning: invalid input: '<'
+[WARNING] * using the constructor of <template> and cached in <mxCodec.objects>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java:1010: warning: invalid input: '<'
+[WARNING] * <mxCodec.getObject> is used to replace the reference with an object. -
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/io/mxObjectCodec.java:1016: warning: invalid input: '<'
+[WARNING] * array then the child text content is evaluated using <mxUtils.eval>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxOrganicLayout.java:382: warning: invalid input: '<'
+[WARNING] * Implements <mxGraphLayout.execute>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxOrganicLayout.java:382: warning: invalid input: '<'
+[WARNING] * Implements <mxGraphLayout.execute>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/png/mxPngEncodeParam.java:1525: warning: invalid input: '<'
+[WARNING] * for (int i = bytesPerPixel; i < bytesPerRow + bytesPerPixel; i++) {
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/png/mxPngEncodeParam.java:1526: warning: invalid input: '&'
+[WARNING] *     int curr = currRow[i] & 0xff;
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/png/mxPngEncodeParam.java:1527: warning: invalid input: '&'
+[WARNING] *     int left = currRow[i - bytesPerPixel] & 0xff;
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxSpline.java:111: warning: invalid input: '<'
+[WARNING] * @param t 0 <= t <= 1
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxSpline.java:111: warning: invalid input: '<'
+[WARNING] * @param t 0 <= t <= 1
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:1799: warning: @param argument "filename" is not a parameter name.
+[WARNING] * @param filename
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:2219: warning: invalid input: '<'
+[WARNING] * mxUtils.createHtmlDocument(style,  text, 1, 0, "<style type=\"text/css\">.classname { color:red; }</style>")
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/util/mxUtils.java:2235: warning: invalid input: '<'
+[WARNING] * mxUtils.createHtmlDocument(style,  text, 1, 0, "<style type=\"text/css\">.classname { color:red; }</style>")
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:3631: warning: invalid input: '<'
+[WARNING] * Sets the bounds of the given cells and fires a <mxEvent.CELLS_RESIZED>
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/view/mxGraph.java:3631: warning: invalid input: '<'
+[WARNING] * Sets the bounds of the given cells and fires a <mxEvent.CELLS_RESIZED>
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxOrganicLayout.java:382: warning: invalid input: '<'
+[WARNING] * Implements <mxGraphLayout.execute>.
+[WARNING] ^
+[WARNING] /home/rphmauricio/repos/jgraphx/src/main/java/com/mxgraph/layout/mxCompactTreeLayout.java:284: warning: invalid input: '<'
+[WARNING] * Implements <mxGraphLayout.execute>.
+[WARNING] ^
+[WARNING] The generated documentation contains diagnostic markers for invalid input.
+[WARNING] 55 warnings
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.209 s
+[INFO] Finished at: 2026-11-29T23:15:08-03:00
+[INFO] ------------------------------------------------------------------------
