@@ -52,7 +52,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	private Map<String, Element> images = new Hashtable<String, Element>();
 
 	/**
-	 * 
+	 *
 	 */
 	protected Element defs = null;
 
@@ -80,7 +80,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public void appendSvgElement(Element node)
 	{
@@ -91,7 +91,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	protected Element getDefsElement()
 	{
@@ -115,7 +115,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public Element getGradientElement(String start, String end, String direction)
 	{
@@ -134,7 +134,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public Element getGlassGradientElement()
 	{
@@ -169,10 +169,10 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	protected Element createGradientElement(String start, String end,
-			String direction)
+											String direction)
 	{
 		Element gradient = document.createElement("linearGradient");
 		gradient.setAttribute("x1", "0%");
@@ -211,7 +211,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public String getGradientId(String start, String end, String direction)
 	{
@@ -267,12 +267,12 @@ public class mxSvgCanvas extends mxBasicCanvas
 	{
 		return src != null
 				&& (src.toLowerCase().endsWith(".png")
-						|| src.toLowerCase().endsWith(".jpg") || src
-						.toLowerCase().endsWith(".gif"));
+				|| src.toLowerCase().endsWith(".jpg") || src
+				.toLowerCase().endsWith(".gif"));
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	protected InputStream getResource(String src)
 	{
@@ -290,10 +290,6 @@ public class mxSvgCanvas extends mxBasicCanvas
 		return stream;
 	}
 
-	/**
-	 * @throws IOException 
-	 * 
-	 */
 	protected String createDataUrl(String src) throws IOException
 	{
 		String result = null;
@@ -325,14 +321,14 @@ public class mxSvgCanvas extends mxBasicCanvas
 					+ format
 					+ ";base64,"
 					+ mxBase64
-							.encodeToString(outputStream.toByteArray(), false);
+					.encodeToString(outputStream.toByteArray(), false);
 		}
 
 		return result;
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	protected Element getEmbeddedImageElement(String src)
 	{
@@ -356,7 +352,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 				try
 				{
 					String tmp = createDataUrl(src);
-					
+
 					if (tmp != null)
 					{
 						src = tmp;
@@ -378,11 +374,11 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	protected Element createImageElement(double x, double y, double w,
-			double h, String src, boolean aspect, boolean flipH, boolean flipV,
-			boolean embedded)
+										 double h, String src, boolean aspect, boolean flipH, boolean flipV,
+										 boolean embedded)
 	{
 		Element elem = null;
 
@@ -455,7 +451,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public void setDocument(Document document)
 	{
@@ -464,7 +460,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 
 	/**
 	 * Returns a reference to the document that represents the canvas.
-	 * 
+	 *
 	 * @return Returns the document.
 	 */
 	public Document getDocument()
@@ -473,7 +469,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public void setEmbedded(boolean value)
 	{
@@ -481,7 +477,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
-	 * 
+	 *
 	 */
 	public boolean isEmbedded()
 	{
@@ -588,7 +584,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 
 	/**
 	 * Draws the shape specified with the STYLE_SHAPE key in the given style.
-	 * 
+	 *
 	 * @param x X-coordinate of the shape.
 	 * @param y Y-coordinate of the shape.
 	 * @param w Width of the shape.
@@ -596,7 +592,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	 * @param style Style of the the shape.
 	 */
 	public Element drawShape(int x, int y, int w, int h,
-			Map<String, Object> style)
+							 Map<String, Object> style)
 	{
 		String fillColor = mxUtils.getString(style,
 				mxConstants.STYLE_FILLCOLOR, "none");
@@ -610,415 +606,32 @@ public class mxSvgCanvas extends mxBasicCanvas
 		float fillOpacity = mxUtils.getFloat(style, mxConstants.STYLE_FILL_OPACITY, 100);
 		float strokeOpacity = mxUtils.getFloat(style, mxConstants.STYLE_STROKE_OPACITY, 100);
 
-		// Draws the shape
 		String shape = mxUtils.getString(style, mxConstants.STYLE_SHAPE, "");
-		Element elem = null;
-		Element background = null;
-
-		if (shape.equals(mxConstants.SHAPE_IMAGE))
-		{
-			String img = getImageForStyle(style);
-
-			if (img != null)
-			{
-				// Vertical and horizontal image flipping
-				boolean flipH = mxUtils.isTrue(style,
-						mxConstants.STYLE_IMAGE_FLIPH, false);
-				boolean flipV = mxUtils.isTrue(style,
-						mxConstants.STYLE_IMAGE_FLIPV, false);
-
-				elem = createImageElement(x, y, w, h, img,
-						PRESERVE_IMAGE_ASPECT, flipH, flipV, isEmbedded());
-			}
-		}
-		else if (shape.equals(mxConstants.SHAPE_LINE))
-		{
-			String direction = mxUtils.getString(style,
-					mxConstants.STYLE_DIRECTION, mxConstants.DIRECTION_EAST);
-			String d = null;
-
-			if (direction.equals(mxConstants.DIRECTION_EAST)
-					|| direction.equals(mxConstants.DIRECTION_WEST))
-			{
-				int mid = (y + h / 2);
-				d = "M " + x + " " + mid + " L " + (x + w) + " " + mid;
-			}
-			else
-			{
-				int mid = (x + w / 2);
-				d = "M " + mid + " " + y + " L " + mid + " " + (y + h);
-			}
-
-			elem = document.createElement("path");
-			elem.setAttribute("d", d + " Z");
-		}
-		else if (shape.equals(mxConstants.SHAPE_ELLIPSE))
-		{
-			elem = document.createElement("ellipse");
-
-			elem.setAttribute("cx", String.valueOf(x + w / 2));
-			elem.setAttribute("cy", String.valueOf(y + h / 2));
-			elem.setAttribute("rx", String.valueOf(w / 2));
-			elem.setAttribute("ry", String.valueOf(h / 2));
-		}
-		else if (shape.equals(mxConstants.SHAPE_DOUBLE_ELLIPSE))
-		{
-			elem = document.createElement("g");
-			background = document.createElement("ellipse");
-			background.setAttribute("cx", String.valueOf(x + w / 2));
-			background.setAttribute("cy", String.valueOf(y + h / 2));
-			background.setAttribute("rx", String.valueOf(w / 2));
-			background.setAttribute("ry", String.valueOf(h / 2));
-			elem.appendChild(background);
-
-			int inset = (int) ((3 + strokeWidth) * scale);
-
-			Element foreground = document.createElement("ellipse");
-			foreground.setAttribute("fill", "none");
-			foreground.setAttribute("stroke", strokeColor);
-			foreground
-					.setAttribute("stroke-width", String.valueOf(strokeWidth));
-
-			foreground.setAttribute("cx", String.valueOf(x + w / 2));
-			foreground.setAttribute("cy", String.valueOf(y + h / 2));
-			foreground.setAttribute("rx", String.valueOf(w / 2 - inset));
-			foreground.setAttribute("ry", String.valueOf(h / 2 - inset));
-			elem.appendChild(foreground);
-		}
-		else if (shape.equals(mxConstants.SHAPE_RHOMBUS))
-		{
-			elem = document.createElement("path");
-
-			String d = "M " + (x + w / 2) + " " + y + " L " + (x + w) + " "
-					+ (y + h / 2) + " L " + (x + w / 2) + " " + (y + h) + " L "
-					+ x + " " + (y + h / 2);
-
-			elem.setAttribute("d", d + " Z");
-		}
-		else if (shape.equals(mxConstants.SHAPE_TRIANGLE))
-		{
-			elem = document.createElement("path");
-			String direction = mxUtils.getString(style,
-					mxConstants.STYLE_DIRECTION, "");
-			String d = null;
-
-			if (direction.equals(mxConstants.DIRECTION_NORTH))
-			{
-				d = "M " + x + " " + (y + h) + " L " + (x + w / 2) + " " + y
-						+ " L " + (x + w) + " " + (y + h);
-			}
-			else if (direction.equals(mxConstants.DIRECTION_SOUTH))
-			{
-				d = "M " + x + " " + y + " L " + (x + w / 2) + " " + (y + h)
-						+ " L " + (x + w) + " " + y;
-			}
-			else if (direction.equals(mxConstants.DIRECTION_WEST))
-			{
-				d = "M " + (x + w) + " " + y + " L " + x + " " + (y + h / 2)
-						+ " L " + (x + w) + " " + (y + h);
-			}
-			else
-			// east
-			{
-				d = "M " + x + " " + y + " L " + (x + w) + " " + (y + h / 2)
-						+ " L " + x + " " + (y + h);
-			}
-
-			elem.setAttribute("d", d + " Z");
-		}
-		else if (shape.equals(mxConstants.SHAPE_HEXAGON))
-		{
-			elem = document.createElement("path");
-			String direction = mxUtils.getString(style,
-					mxConstants.STYLE_DIRECTION, "");
-			String d = null;
-
-			if (direction.equals(mxConstants.DIRECTION_NORTH)
-					|| direction.equals(mxConstants.DIRECTION_SOUTH))
-			{
-				d = "M " + (x + 0.5 * w) + " " + y + " L " + (x + w) + " "
-						+ (y + 0.25 * h) + " L " + (x + w) + " "
-						+ (y + 0.75 * h) + " L " + (x + 0.5 * w) + " "
-						+ (y + h) + " L " + x + " " + (y + 0.75 * h) + " L "
-						+ x + " " + (y + 0.25 * h);
-			}
-			else
-			{
-				d = "M " + (x + 0.25 * w) + " " + y + " L " + (x + 0.75 * w)
-						+ " " + y + " L " + (x + w) + " " + (y + 0.5 * h)
-						+ " L " + (x + 0.75 * w) + " " + (y + h) + " L "
-						+ (x + 0.25 * w) + " " + (y + h) + " L " + x + " "
-						+ (y + 0.5 * h);
-			}
-
-			elem.setAttribute("d", d + " Z");
-		}
-		else if (shape.equals(mxConstants.SHAPE_CLOUD))
-		{
-			elem = document.createElement("path");
-
-			String d = "M " + (x + 0.25 * w) + " " + (y + 0.25 * h) + " C "
-					+ (x + 0.05 * w) + " " + (y + 0.25 * h) + " " + x + " "
-					+ (y + 0.5 * h) + " " + (x + 0.16 * w) + " "
-					+ (y + 0.55 * h) + " C " + x + " " + (y + 0.66 * h) + " "
-					+ (x + 0.18 * w) + " " + (y + 0.9 * h) + " "
-					+ (x + 0.31 * w) + " " + (y + 0.8 * h) + " C "
-					+ (x + 0.4 * w) + " " + (y + h) + " " + (x + 0.7 * w) + " "
-					+ (y + h) + " " + (x + 0.8 * w) + " " + (y + 0.8 * h)
-					+ " C " + (x + w) + " " + (y + 0.8 * h) + " " + (x + w)
-					+ " " + (y + 0.6 * h) + " " + (x + 0.875 * w) + " "
-					+ (y + 0.5 * h) + " C " + (x + w) + " " + (y + 0.3 * h)
-					+ " " + (x + 0.8 * w) + " " + (y + 0.1 * h) + " "
-					+ (x + 0.625 * w) + " " + (y + 0.2 * h) + " C "
-					+ (x + 0.5 * w) + " " + (y + 0.05 * h) + " "
-					+ (x + 0.3 * w) + " " + (y + 0.05 * h) + " "
-					+ (x + 0.25 * w) + " " + (y + 0.25 * h);
-
-			elem.setAttribute("d", d + " Z");
-		}
-		else if (shape.equals(mxConstants.SHAPE_ACTOR))
-		{
-			elem = document.createElement("path");
-			double width3 = w / 3;
-
-			String d = " M " + x + " " + (y + h) + " C " + x + " "
-					+ (y + 3 * h / 5) + " " + x + " " + (y + 2 * h / 5) + " "
-					+ (x + w / 2) + " " + (y + 2 * h / 5) + " C "
-					+ (x + w / 2 - width3) + " " + (y + 2 * h / 5) + " "
-					+ (x + w / 2 - width3) + " " + y + " " + (x + w / 2) + " "
-					+ y + " C " + (x + w / 2 + width3) + " " + y + " "
-					+ (x + w / 2 + width3) + " " + (y + 2 * h / 5) + " "
-					+ (x + w / 2) + " " + (y + 2 * h / 5) + " C " + (x + w)
-					+ " " + (y + 2 * h / 5) + " " + (x + w) + " "
-					+ (y + 3 * h / 5) + " " + (x + w) + " " + (y + h);
-
-			elem.setAttribute("d", d + " Z");
-		}
-		else if (shape.equals(mxConstants.SHAPE_CYLINDER))
-		{
-			elem = document.createElement("g");
-			background = document.createElement("path");
-
-			double dy = Math.min(40, Math.floor(h / 5));
-			String d = " M " + x + " " + (y + dy) + " C " + x + " "
-					+ (y - dy / 3) + " " + (x + w) + " " + (y - dy / 3) + " "
-					+ (x + w) + " " + (y + dy) + " L " + (x + w) + " "
-					+ (y + h - dy) + " C " + (x + w) + " " + (y + h + dy / 3)
-					+ " " + x + " " + (y + h + dy / 3) + " " + x + " "
-					+ (y + h - dy);
-			background.setAttribute("d", d + " Z");
-			elem.appendChild(background);
-
-			Element foreground = document.createElement("path");
-			d = "M " + x + " " + (y + dy) + " C " + x + " " + (y + 2 * dy)
-					+ " " + (x + w) + " " + (y + 2 * dy) + " " + (x + w) + " "
-					+ (y + dy);
-
-			foreground.setAttribute("d", d);
-			foreground.setAttribute("fill", "none");
-			foreground.setAttribute("stroke", strokeColor);
-			foreground
-					.setAttribute("stroke-width", String.valueOf(strokeWidth));
-
-			elem.appendChild(foreground);
-		}
-		else
-		{
-			background = document.createElement("rect");
-			elem = background;
-
-			elem.setAttribute("x", String.valueOf(x));
-			elem.setAttribute("y", String.valueOf(y));
-			elem.setAttribute("width", String.valueOf(w));
-			elem.setAttribute("height", String.valueOf(h));
-
-			if (mxUtils.isTrue(style, mxConstants.STYLE_ROUNDED, false))
-			{
-				String r = String.valueOf(Math.min(w
-						* mxConstants.RECTANGLE_ROUNDING_FACTOR, h
-						* mxConstants.RECTANGLE_ROUNDING_FACTOR));
-
-				elem.setAttribute("rx", r);
-				elem.setAttribute("ry", r);
-			}
-
-			// Paints the label image
-			if (shape.equals(mxConstants.SHAPE_LABEL))
-			{
-				String img = getImageForStyle(style);
-
-				if (img != null)
-				{
-					String imgAlign = mxUtils.getString(style,
-							mxConstants.STYLE_IMAGE_ALIGN,
-							mxConstants.ALIGN_LEFT);
-					String imgValign = mxUtils.getString(style,
-							mxConstants.STYLE_IMAGE_VERTICAL_ALIGN,
-							mxConstants.ALIGN_MIDDLE);
-					int imgWidth = (int) (mxUtils.getInt(style,
-							mxConstants.STYLE_IMAGE_WIDTH,
-							mxConstants.DEFAULT_IMAGESIZE) * scale);
-					int imgHeight = (int) (mxUtils.getInt(style,
-							mxConstants.STYLE_IMAGE_HEIGHT,
-							mxConstants.DEFAULT_IMAGESIZE) * scale);
-					int spacing = (int) (mxUtils.getInt(style,
-							mxConstants.STYLE_SPACING, 2) * scale);
-
-					mxRectangle imageBounds = new mxRectangle(x, y, w, h);
-
-					if (imgAlign.equals(mxConstants.ALIGN_CENTER))
-					{
-						imageBounds.setX(imageBounds.getX()
-								+ (imageBounds.getWidth() - imgWidth) / 2);
-					}
-					else if (imgAlign.equals(mxConstants.ALIGN_RIGHT))
-					{
-						imageBounds.setX(imageBounds.getX()
-								+ imageBounds.getWidth() - imgWidth - spacing
-								- 2);
-					}
-					else
-					// LEFT
-					{
-						imageBounds.setX(imageBounds.getX() + spacing + 4);
-					}
-
-					if (imgValign.equals(mxConstants.ALIGN_TOP))
-					{
-						imageBounds.setY(imageBounds.getY() + spacing);
-					}
-					else if (imgValign.equals(mxConstants.ALIGN_BOTTOM))
-					{
-						imageBounds
-								.setY(imageBounds.getY()
-										+ imageBounds.getHeight() - imgHeight
-										- spacing);
-					}
-					else
-					// MIDDLE
-					{
-						imageBounds.setY(imageBounds.getY()
-								+ (imageBounds.getHeight() - imgHeight) / 2);
-					}
-
-					imageBounds.setWidth(imgWidth);
-					imageBounds.setHeight(imgHeight);
-
-					elem = document.createElement("g");
-					elem.appendChild(background);
-
-					Element imageElement = createImageElement(
-							imageBounds.getX(), imageBounds.getY(),
-							imageBounds.getWidth(), imageBounds.getHeight(),
-							img, false, false, false, isEmbedded());
-
-					if (opacity != 100 || fillOpacity != 100)
-					{
-						String value = String.valueOf(opacity * fillOpacity / 10000);
-						imageElement.setAttribute("opacity", value);
-					}
-
-					elem.appendChild(imageElement);
-				}
-
-				// Paints the glass effect
-				if (mxUtils.isTrue(style, mxConstants.STYLE_GLASS, false))
-				{
-					double size = 0.4;
-
-					// TODO: Mask with rectangle or rounded rectangle of label
-					// Creates glass overlay
-					Element glassOverlay = document.createElement("path");
-
-					// LATER: Not sure what the behaviour is for mutiple SVG elements in page.
-					// Probably its possible that this points to an element in another SVG
-					// node which when removed will result in an undefined background.
-					glassOverlay.setAttribute("fill", "url(#"
-							+ getGlassGradientElement().getAttribute("id")
-							+ ")");
-
-					String d = "m " + (x - strokeWidth) + ","
-							+ (y - strokeWidth) + " L " + (x - strokeWidth)
-							+ "," + (y + h * size) + " Q " + (x + w * 0.5)
-							+ "," + (y + h * 0.7) + " " + (x + w + strokeWidth)
-							+ "," + (y + h * size) + " L "
-							+ (x + w + strokeWidth) + "," + (y - strokeWidth)
-							+ " z";
-					glassOverlay.setAttribute("stroke-width",
-							String.valueOf(strokeWidth / 2));
-					glassOverlay.setAttribute("d", d);
-					elem.appendChild(glassOverlay);
-				}
-			}
-		}
+		ShapeElements parts = createShapeElements(shape, x, y, w, h, style,
+				strokeColor, strokeWidth, opacity, fillOpacity);
+		Element elem = parts.element;
 
 		double rotation = mxUtils.getDouble(style, mxConstants.STYLE_ROTATION);
 		int cx = x + w / 2;
 		int cy = y + h / 2;
 
-		Element bg = background;
-
-		if (bg == null)
-		{
-			bg = elem;
-		}
+		// The background carries fill and stroke. It is the element itself
+		// unless the shape is a group (double ellipse, cylinder, label).
+		Element bg = (parts.background != null) ? parts.background : elem;
 
 		if (!bg.getNodeName().equalsIgnoreCase("use")
 				&& !bg.getNodeName().equalsIgnoreCase("image"))
 		{
-			if (!fillColor.equalsIgnoreCase("none")
-					&& !gradientColor.equalsIgnoreCase("none"))
-			{
-				String direction = mxUtils.getString(style,
-						mxConstants.STYLE_GRADIENT_DIRECTION);
-				Element gradient = getGradientElement(fillColor, gradientColor,
-						direction);
-
-				if (gradient != null)
-				{
-					bg.setAttribute("fill",
-							"url(#" + gradient.getAttribute("id") + ")");
-				}
-			}
-			else
-			{
-				bg.setAttribute("fill", fillColor);
-			}
+			applyFill(bg, fillColor, gradientColor, style);
 
 			bg.setAttribute("stroke", strokeColor);
 			bg.setAttribute("stroke-width", String.valueOf(strokeWidth));
 
-			// Adds the shadow element
-			Element shadowElement = null;
-
 			if (mxUtils.isTrue(style, mxConstants.STYLE_SHADOW, false)
 					&& !fillColor.equals("none"))
 			{
-				shadowElement = (Element) bg.cloneNode(true);
-
-				shadowElement.setAttribute("transform",
-						mxConstants.SVG_SHADOWTRANSFORM);
-				shadowElement.setAttribute("fill", mxConstants.W3C_SHADOWCOLOR);
-				shadowElement.setAttribute("stroke",
-						mxConstants.W3C_SHADOWCOLOR);
-				shadowElement.setAttribute("stroke-width",
-						String.valueOf(strokeWidth));
-
-				if (rotation != 0)
-				{
-					shadowElement.setAttribute("transform", "rotate("
-							+ rotation + "," + cx + "," + cy + ") "
-							+ mxConstants.SVG_SHADOWTRANSFORM);
-				}
-
-				if (opacity != 100)
-				{
-					String value = String.valueOf(opacity / 100);
-					shadowElement.setAttribute("fill-opacity", value);
-					shadowElement.setAttribute("stroke-opacity", value);
-				}
-
-				appendSvgElement(shadowElement);
+				appendSvgElement(createShadowElement(bg, strokeWidth, opacity,
+						rotation, cx, cy));
 			}
 		}
 
@@ -1026,22 +639,10 @@ public class mxSvgCanvas extends mxBasicCanvas
 		{
 			elem.setAttribute("transform", elem.getAttribute("transform")
 					+ " rotate(" + rotation + "," + cx + "," + cy + ")");
-
 		}
 
-		if (opacity != 100 || fillOpacity != 100 || strokeOpacity != 100)
-		{
-			String fillValue = String.valueOf(opacity * fillOpacity / 10000);
-			String strokeValue = String.valueOf(opacity * strokeOpacity / 10000);
-			elem.setAttribute("fill-opacity", fillValue);
-			elem.setAttribute("stroke-opacity", strokeValue);
-		}
-
-		if (mxUtils.isTrue(style, mxConstants.STYLE_DASHED))
-		{
-			String pattern = mxUtils.getString(style, mxConstants.STYLE_DASH_PATTERN, "3, 3");
-			elem.setAttribute("stroke-dasharray", pattern);
-		}
+		applyOpacity(elem, opacity, fillOpacity, strokeOpacity);
+		applyDashPattern(elem, style);
 
 		appendSvgElement(elem);
 
@@ -1049,9 +650,553 @@ public class mxSvgCanvas extends mxBasicCanvas
 	}
 
 	/**
+	 * Creates the SVG elements for the given shape. The result holds the
+	 * element to be added to the document and, for composite shapes, the
+	 * element that carries fill and stroke.
+	 */
+	private ShapeElements createShapeElements(String shape, int x, int y,
+											  int w, int h, Map<String, Object> style, String strokeColor,
+											  float strokeWidth, float opacity, float fillOpacity)
+	{
+		if (shape.equals(mxConstants.SHAPE_IMAGE))
+		{
+			return new ShapeElements(createImageShape(x, y, w, h, style), null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_LINE))
+		{
+			return new ShapeElements(createLineShape(x, y, w, h, style), null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_ELLIPSE))
+		{
+			Element elem = document.createElement("ellipse");
+			setEllipseAttributes(elem, x + w / 2, y + h / 2, w / 2, h / 2);
+
+			return new ShapeElements(elem, null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_DOUBLE_ELLIPSE))
+		{
+			return createDoubleEllipseShape(x, y, w, h, strokeColor,
+					strokeWidth);
+		}
+		else if (shape.equals(mxConstants.SHAPE_RHOMBUS))
+		{
+			return new ShapeElements(createRhombusShape(x, y, w, h), null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_TRIANGLE))
+		{
+			return new ShapeElements(createTriangleShape(x, y, w, h, style),
+					null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_HEXAGON))
+		{
+			return new ShapeElements(createHexagonShape(x, y, w, h, style),
+					null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_CLOUD))
+		{
+			return new ShapeElements(createCloudShape(x, y, w, h), null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_ACTOR))
+		{
+			return new ShapeElements(createActorShape(x, y, w, h), null);
+		}
+		else if (shape.equals(mxConstants.SHAPE_CYLINDER))
+		{
+			return createCylinderShape(x, y, w, h, strokeColor, strokeWidth);
+		}
+
+		return createRectangleShape(shape, x, y, w, h, style, strokeWidth,
+				opacity, fillOpacity);
+	}
+
+	/**
+	 * Creates a path element for the given path data, closing the path.
+	 */
+	private Element createClosedPath(String d)
+	{
+		Element elem = document.createElement("path");
+		elem.setAttribute("d", d + " Z");
+
+		return elem;
+	}
+
+	/**
+	 * Sets center and radii on an ellipse element.
+	 */
+	private void setEllipseAttributes(Element ellipse, int cx, int cy, int rx,
+									  int ry)
+	{
+		ellipse.setAttribute("cx", String.valueOf(cx));
+		ellipse.setAttribute("cy", String.valueOf(cy));
+		ellipse.setAttribute("rx", String.valueOf(rx));
+		ellipse.setAttribute("ry", String.valueOf(ry));
+	}
+
+	/**
+	 * Returns the image element for SHAPE_IMAGE or null if the style defines
+	 * no image.
+	 */
+	private Element createImageShape(int x, int y, int w, int h,
+									 Map<String, Object> style)
+	{
+		String img = getImageForStyle(style);
+
+		if (img != null)
+		{
+			// Vertical and horizontal image flipping
+			boolean flipH = mxUtils.isTrue(style,
+					mxConstants.STYLE_IMAGE_FLIPH, false);
+			boolean flipV = mxUtils.isTrue(style,
+					mxConstants.STYLE_IMAGE_FLIPV, false);
+
+			return createImageElement(x, y, w, h, img, PRESERVE_IMAGE_ASPECT,
+					flipH, flipV, isEmbedded());
+		}
+
+		return null;
+	}
+
+	private Element createLineShape(int x, int y, int w, int h,
+									Map<String, Object> style)
+	{
+		String direction = mxUtils.getString(style,
+				mxConstants.STYLE_DIRECTION, mxConstants.DIRECTION_EAST);
+		String d = null;
+
+		if (direction.equals(mxConstants.DIRECTION_EAST)
+				|| direction.equals(mxConstants.DIRECTION_WEST))
+		{
+			int mid = (y + h / 2);
+			d = "M " + x + " " + mid + " L " + (x + w) + " " + mid;
+		}
+		else
+		{
+			int mid = (x + w / 2);
+			d = "M " + mid + " " + y + " L " + mid + " " + (y + h);
+		}
+
+		return createClosedPath(d);
+	}
+
+	private ShapeElements createDoubleEllipseShape(int x, int y, int w, int h,
+												   String strokeColor, float strokeWidth)
+	{
+		Element elem = document.createElement("g");
+		Element background = document.createElement("ellipse");
+		setEllipseAttributes(background, x + w / 2, y + h / 2, w / 2, h / 2);
+		elem.appendChild(background);
+
+		int inset = (int) ((3 + strokeWidth) * scale);
+
+		Element foreground = document.createElement("ellipse");
+		foreground.setAttribute("fill", "none");
+		foreground.setAttribute("stroke", strokeColor);
+		foreground.setAttribute("stroke-width", String.valueOf(strokeWidth));
+		setEllipseAttributes(foreground, x + w / 2, y + h / 2, w / 2 - inset,
+				h / 2 - inset);
+		elem.appendChild(foreground);
+
+		return new ShapeElements(elem, background);
+	}
+
+	private Element createRhombusShape(int x, int y, int w, int h)
+	{
+		String d = "M " + (x + w / 2) + " " + y + " L " + (x + w) + " "
+				+ (y + h / 2) + " L " + (x + w / 2) + " " + (y + h) + " L "
+				+ x + " " + (y + h / 2);
+
+		return createClosedPath(d);
+	}
+
+	private Element createTriangleShape(int x, int y, int w, int h,
+										Map<String, Object> style)
+	{
+		String direction = mxUtils.getString(style,
+				mxConstants.STYLE_DIRECTION, "");
+		String d = null;
+
+		if (direction.equals(mxConstants.DIRECTION_NORTH))
+		{
+			d = "M " + x + " " + (y + h) + " L " + (x + w / 2) + " " + y
+					+ " L " + (x + w) + " " + (y + h);
+		}
+		else if (direction.equals(mxConstants.DIRECTION_SOUTH))
+		{
+			d = "M " + x + " " + y + " L " + (x + w / 2) + " " + (y + h)
+					+ " L " + (x + w) + " " + y;
+		}
+		else if (direction.equals(mxConstants.DIRECTION_WEST))
+		{
+			d = "M " + (x + w) + " " + y + " L " + x + " " + (y + h / 2)
+					+ " L " + (x + w) + " " + (y + h);
+		}
+		else
+		// east
+		{
+			d = "M " + x + " " + y + " L " + (x + w) + " " + (y + h / 2)
+					+ " L " + x + " " + (y + h);
+		}
+
+		return createClosedPath(d);
+	}
+
+	private Element createHexagonShape(int x, int y, int w, int h,
+									   Map<String, Object> style)
+	{
+		String direction = mxUtils.getString(style,
+				mxConstants.STYLE_DIRECTION, "");
+		String d = null;
+
+		if (direction.equals(mxConstants.DIRECTION_NORTH)
+				|| direction.equals(mxConstants.DIRECTION_SOUTH))
+		{
+			d = "M " + (x + 0.5 * w) + " " + y + " L " + (x + w) + " "
+					+ (y + 0.25 * h) + " L " + (x + w) + " "
+					+ (y + 0.75 * h) + " L " + (x + 0.5 * w) + " "
+					+ (y + h) + " L " + x + " " + (y + 0.75 * h) + " L "
+					+ x + " " + (y + 0.25 * h);
+		}
+		else
+		{
+			d = "M " + (x + 0.25 * w) + " " + y + " L " + (x + 0.75 * w)
+					+ " " + y + " L " + (x + w) + " " + (y + 0.5 * h)
+					+ " L " + (x + 0.75 * w) + " " + (y + h) + " L "
+					+ (x + 0.25 * w) + " " + (y + h) + " L " + x + " "
+					+ (y + 0.5 * h);
+		}
+
+		return createClosedPath(d);
+	}
+
+	private Element createCloudShape(int x, int y, int w, int h)
+	{
+		String d = "M " + (x + 0.25 * w) + " " + (y + 0.25 * h) + " C "
+				+ (x + 0.05 * w) + " " + (y + 0.25 * h) + " " + x + " "
+				+ (y + 0.5 * h) + " " + (x + 0.16 * w) + " "
+				+ (y + 0.55 * h) + " C " + x + " " + (y + 0.66 * h) + " "
+				+ (x + 0.18 * w) + " " + (y + 0.9 * h) + " "
+				+ (x + 0.31 * w) + " " + (y + 0.8 * h) + " C "
+				+ (x + 0.4 * w) + " " + (y + h) + " " + (x + 0.7 * w) + " "
+				+ (y + h) + " " + (x + 0.8 * w) + " " + (y + 0.8 * h)
+				+ " C " + (x + w) + " " + (y + 0.8 * h) + " " + (x + w)
+				+ " " + (y + 0.6 * h) + " " + (x + 0.875 * w) + " "
+				+ (y + 0.5 * h) + " C " + (x + w) + " " + (y + 0.3 * h)
+				+ " " + (x + 0.8 * w) + " " + (y + 0.1 * h) + " "
+				+ (x + 0.625 * w) + " " + (y + 0.2 * h) + " C "
+				+ (x + 0.5 * w) + " " + (y + 0.05 * h) + " "
+				+ (x + 0.3 * w) + " " + (y + 0.05 * h) + " "
+				+ (x + 0.25 * w) + " " + (y + 0.25 * h);
+
+		return createClosedPath(d);
+	}
+
+	private Element createActorShape(int x, int y, int w, int h)
+	{
+		double width3 = w / 3;
+
+		String d = " M " + x + " " + (y + h) + " C " + x + " "
+				+ (y + 3 * h / 5) + " " + x + " " + (y + 2 * h / 5) + " "
+				+ (x + w / 2) + " " + (y + 2 * h / 5) + " C "
+				+ (x + w / 2 - width3) + " " + (y + 2 * h / 5) + " "
+				+ (x + w / 2 - width3) + " " + y + " " + (x + w / 2) + " "
+				+ y + " C " + (x + w / 2 + width3) + " " + y + " "
+				+ (x + w / 2 + width3) + " " + (y + 2 * h / 5) + " "
+				+ (x + w / 2) + " " + (y + 2 * h / 5) + " C " + (x + w)
+				+ " " + (y + 2 * h / 5) + " " + (x + w) + " "
+				+ (y + 3 * h / 5) + " " + (x + w) + " " + (y + h);
+
+		return createClosedPath(d);
+	}
+
+	private ShapeElements createCylinderShape(int x, int y, int w, int h,
+											  String strokeColor, float strokeWidth)
+	{
+		Element elem = document.createElement("g");
+		Element background = document.createElement("path");
+
+		double dy = Math.min(40, Math.floor(h / 5));
+		String d = " M " + x + " " + (y + dy) + " C " + x + " "
+				+ (y - dy / 3) + " " + (x + w) + " " + (y - dy / 3) + " "
+				+ (x + w) + " " + (y + dy) + " L " + (x + w) + " "
+				+ (y + h - dy) + " C " + (x + w) + " " + (y + h + dy / 3)
+				+ " " + x + " " + (y + h + dy / 3) + " " + x + " "
+				+ (y + h - dy);
+		background.setAttribute("d", d + " Z");
+		elem.appendChild(background);
+
+		Element foreground = document.createElement("path");
+		d = "M " + x + " " + (y + dy) + " C " + x + " " + (y + 2 * dy)
+				+ " " + (x + w) + " " + (y + 2 * dy) + " " + (x + w) + " "
+				+ (y + dy);
+
+		foreground.setAttribute("d", d);
+		foreground.setAttribute("fill", "none");
+		foreground.setAttribute("stroke", strokeColor);
+		foreground.setAttribute("stroke-width", String.valueOf(strokeWidth));
+
+		elem.appendChild(foreground);
+
+		return new ShapeElements(elem, background);
+	}
+
+	/**
+	 * Creates the rectangle used for all remaining shapes, including SHAPE_LABEL
+	 * with its optional image and glass effect.
+	 */
+	private ShapeElements createRectangleShape(String shape, int x, int y,
+											   int w, int h, Map<String, Object> style, float strokeWidth,
+											   float opacity, float fillOpacity)
+	{
+		Element background = document.createElement("rect");
+		Element elem = background;
+
+		elem.setAttribute("x", String.valueOf(x));
+		elem.setAttribute("y", String.valueOf(y));
+		elem.setAttribute("width", String.valueOf(w));
+		elem.setAttribute("height", String.valueOf(h));
+
+		if (mxUtils.isTrue(style, mxConstants.STYLE_ROUNDED, false))
+		{
+			String r = String.valueOf(Math.min(w
+					* mxConstants.RECTANGLE_ROUNDING_FACTOR, h
+					* mxConstants.RECTANGLE_ROUNDING_FACTOR));
+
+			elem.setAttribute("rx", r);
+			elem.setAttribute("ry", r);
+		}
+
+		// Paints the label image
+		if (shape.equals(mxConstants.SHAPE_LABEL))
+		{
+			String img = getImageForStyle(style);
+
+			if (img != null)
+			{
+				elem = document.createElement("g");
+				elem.appendChild(background);
+				elem.appendChild(createLabelImageElement(x, y, w, h, img,
+						style, opacity, fillOpacity));
+			}
+
+			// Paints the glass effect
+			if (mxUtils.isTrue(style, mxConstants.STYLE_GLASS, false))
+			{
+				elem.appendChild(createGlassOverlay(x, y, w, h, strokeWidth));
+			}
+		}
+
+		return new ShapeElements(elem, background);
+	}
+
+	/**
+	 * Creates the image of a label, aligned inside the given bounds.
+	 */
+	private Element createLabelImageElement(int x, int y, int w, int h,
+											String img, Map<String, Object> style, float opacity,
+											float fillOpacity)
+	{
+		String imgAlign = mxUtils.getString(style,
+				mxConstants.STYLE_IMAGE_ALIGN, mxConstants.ALIGN_LEFT);
+		String imgValign = mxUtils.getString(style,
+				mxConstants.STYLE_IMAGE_VERTICAL_ALIGN,
+				mxConstants.ALIGN_MIDDLE);
+		int imgWidth = (int) (mxUtils.getInt(style,
+				mxConstants.STYLE_IMAGE_WIDTH,
+				mxConstants.DEFAULT_IMAGESIZE) * scale);
+		int imgHeight = (int) (mxUtils.getInt(style,
+				mxConstants.STYLE_IMAGE_HEIGHT,
+				mxConstants.DEFAULT_IMAGESIZE) * scale);
+		int spacing = (int) (mxUtils.getInt(style,
+				mxConstants.STYLE_SPACING, 2) * scale);
+
+		mxRectangle imageBounds = new mxRectangle(x, y, w, h);
+
+		if (imgAlign.equals(mxConstants.ALIGN_CENTER))
+		{
+			imageBounds.setX(imageBounds.getX()
+					+ (imageBounds.getWidth() - imgWidth) / 2);
+		}
+		else if (imgAlign.equals(mxConstants.ALIGN_RIGHT))
+		{
+			imageBounds.setX(imageBounds.getX()
+					+ imageBounds.getWidth() - imgWidth - spacing
+					- 2);
+		}
+		else
+		// LEFT
+		{
+			imageBounds.setX(imageBounds.getX() + spacing + 4);
+		}
+
+		if (imgValign.equals(mxConstants.ALIGN_TOP))
+		{
+			imageBounds.setY(imageBounds.getY() + spacing);
+		}
+		else if (imgValign.equals(mxConstants.ALIGN_BOTTOM))
+		{
+			imageBounds.setY(imageBounds.getY()
+					+ imageBounds.getHeight() - imgHeight
+					- spacing);
+		}
+		else
+		// MIDDLE
+		{
+			imageBounds.setY(imageBounds.getY()
+					+ (imageBounds.getHeight() - imgHeight) / 2);
+		}
+
+		imageBounds.setWidth(imgWidth);
+		imageBounds.setHeight(imgHeight);
+
+		Element imageElement = createImageElement(
+				imageBounds.getX(), imageBounds.getY(),
+				imageBounds.getWidth(), imageBounds.getHeight(),
+				img, false, false, false, isEmbedded());
+
+		if (opacity != 100 || fillOpacity != 100)
+		{
+			String value = String.valueOf(opacity * fillOpacity / 10000);
+			imageElement.setAttribute("opacity", value);
+		}
+
+		return imageElement;
+	}
+
+	/**
+	 * Creates the glass overlay of a label.
+	 */
+	private Element createGlassOverlay(int x, int y, int w, int h,
+									   float strokeWidth)
+	{
+		double size = 0.4;
+
+		// TODO: Mask with rectangle or rounded rectangle of label
+		// Creates glass overlay
+		Element glassOverlay = document.createElement("path");
+
+		// LATER: Not sure what the behaviour is for mutiple SVG elements in page.
+		// Probably its possible that this points to an element in another SVG
+		// node which when removed will result in an undefined background.
+		glassOverlay.setAttribute("fill", "url(#"
+				+ getGlassGradientElement().getAttribute("id")
+				+ ")");
+
+		String d = "m " + (x - strokeWidth) + ","
+				+ (y - strokeWidth) + " L " + (x - strokeWidth)
+				+ "," + (y + h * size) + " Q " + (x + w * 0.5)
+				+ "," + (y + h * 0.7) + " " + (x + w + strokeWidth)
+				+ "," + (y + h * size) + " L "
+				+ (x + w + strokeWidth) + "," + (y - strokeWidth)
+				+ " z";
+		glassOverlay.setAttribute("stroke-width",
+				String.valueOf(strokeWidth / 2));
+		glassOverlay.setAttribute("d", d);
+
+		return glassOverlay;
+	}
+
+	/**
+	 * Sets the fill of the given element, using a gradient if both fill and
+	 * gradient colors are defined.
+	 */
+	private void applyFill(Element bg, String fillColor, String gradientColor,
+						   Map<String, Object> style)
+	{
+		if (!fillColor.equalsIgnoreCase("none")
+				&& !gradientColor.equalsIgnoreCase("none"))
+		{
+			String direction = mxUtils.getString(style,
+					mxConstants.STYLE_GRADIENT_DIRECTION);
+			Element gradient = getGradientElement(fillColor, gradientColor,
+					direction);
+
+			if (gradient != null)
+			{
+				bg.setAttribute("fill",
+						"url(#" + gradient.getAttribute("id") + ")");
+			}
+		}
+		else
+		{
+			bg.setAttribute("fill", fillColor);
+		}
+	}
+
+	/**
+	 * Creates the shadow as a copy of the given background element.
+	 */
+	private Element createShadowElement(Element bg, float strokeWidth,
+										float opacity, double rotation, int cx, int cy)
+	{
+		Element shadowElement = (Element) bg.cloneNode(true);
+
+		shadowElement.setAttribute("transform",
+				mxConstants.SVG_SHADOWTRANSFORM);
+		shadowElement.setAttribute("fill", mxConstants.W3C_SHADOWCOLOR);
+		shadowElement.setAttribute("stroke",
+				mxConstants.W3C_SHADOWCOLOR);
+		shadowElement.setAttribute("stroke-width",
+				String.valueOf(strokeWidth));
+
+		if (rotation != 0)
+		{
+			shadowElement.setAttribute("transform", "rotate("
+					+ rotation + "," + cx + "," + cy + ") "
+					+ mxConstants.SVG_SHADOWTRANSFORM);
+		}
+
+		if (opacity != 100)
+		{
+			String value = String.valueOf(opacity / 100);
+			shadowElement.setAttribute("fill-opacity", value);
+			shadowElement.setAttribute("stroke-opacity", value);
+		}
+
+		return shadowElement;
+	}
+
+	private void applyOpacity(Element elem, float opacity, float fillOpacity,
+							  float strokeOpacity)
+	{
+		if (opacity != 100 || fillOpacity != 100 || strokeOpacity != 100)
+		{
+			String fillValue = String.valueOf(opacity * fillOpacity / 10000);
+			String strokeValue = String.valueOf(opacity * strokeOpacity / 10000);
+			elem.setAttribute("fill-opacity", fillValue);
+			elem.setAttribute("stroke-opacity", strokeValue);
+		}
+	}
+
+	private void applyDashPattern(Element elem, Map<String, Object> style)
+	{
+		if (mxUtils.isTrue(style, mxConstants.STYLE_DASHED))
+		{
+			String pattern = mxUtils.getString(style, mxConstants.STYLE_DASH_PATTERN, "3, 3");
+			elem.setAttribute("stroke-dasharray", pattern);
+		}
+	}
+
+	/**
+	 * The elements created for a shape: the one added to the document, and the
+	 * one that carries fill and stroke (null if both are the same).
+	 */
+	private static final class ShapeElements
+	{
+		final Element element;
+
+		final Element background;
+
+		ShapeElements(Element element, Element background)
+		{
+			this.element = element;
+			this.background = background;
+		}
+	}
+
+	/**
 	 * Draws the given lines as segments between all points of the given list
 	 * of mxPoints.
-	 * 
+	 *
 	 * @param pts List of points that define the line.
 	 * @param style Style to be used for painting the line.
 	 */
@@ -1217,7 +1362,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	 * Draws the specified marker as a child path in the given parent.
 	 */
 	public mxPoint drawMarker(Element parent, Object type, mxPoint p0,
-			mxPoint pe, float size, float strokeWidth, String color)
+							  mxPoint pe, float size, float strokeWidth, String color)
 	{
 		mxPoint offset = null;
 
@@ -1256,8 +1401,8 @@ public class mxSvgCanvas extends mxBasicCanvas
 					+ " "
 					+ (pe.getY() - ny + nx / 2)
 					+ ((!type.equals(mxConstants.ARROW_CLASSIC)) ? "" : " L "
-							+ (pe.getX() - nx * 3 / 4) + " "
-							+ (pe.getY() - ny * 3 / 4)) + " L "
+					+ (pe.getX() - nx * 3 / 4) + " "
+					+ (pe.getY() - ny * 3 / 4)) + " L "
 					+ (pe.getX() + ny / 2 - nx) + " "
 					+ (pe.getY() - ny - nx / 2) + " z";
 		}
@@ -1304,7 +1449,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 
 	/**
 	 * Draws the specified text either using drawHtmlString or using drawString.
-	 * 
+	 *
 	 * @param text Text to be painted.
 	 * @param x X-coordinate of the text.
 	 * @param y Y-coordinate of the text.
@@ -1313,7 +1458,7 @@ public class mxSvgCanvas extends mxBasicCanvas
 	 * @param style Style to be used for painting the text.
 	 */
 	public Object drawText(String text, int x, int y, int w, int h,
-			Map<String, Object> style)
+						   Map<String, Object> style)
 	{
 		Element elem = null;
 		String fontColor = mxUtils.getString(style,
@@ -1398,20 +1543,20 @@ public class mxSvgCanvas extends mxBasicCanvas
 			String weight = ((fontStyle & mxConstants.FONT_BOLD) == mxConstants.FONT_BOLD) ? "bold"
 					: "normal";
 			elem.setAttribute("font-weight", weight);
-			
-			String txtDecor = "";
-			
-			if ((fontStyle & mxConstants.FONT_UNDERLINE) == mxConstants.FONT_UNDERLINE)
-		    {
-				txtDecor = "underline";
-		    }
-		    
-		    if ((fontStyle & mxConstants.FONT_STRIKETHROUGH) == mxConstants.FONT_STRIKETHROUGH)
-		    {
-		    	txtDecor += " line-through";
-		    }
 
-	    	elem.setAttribute("font-decoration", txtDecor.length() > 0 ? txtDecor : "none");
+			String txtDecor = "";
+
+			if ((fontStyle & mxConstants.FONT_UNDERLINE) == mxConstants.FONT_UNDERLINE)
+			{
+				txtDecor = "underline";
+			}
+
+			if ((fontStyle & mxConstants.FONT_STRIKETHROUGH) == mxConstants.FONT_STRIKETHROUGH)
+			{
+				txtDecor += " line-through";
+			}
+
+			elem.setAttribute("font-decoration", txtDecor.length() > 0 ? txtDecor : "none");
 
 			if ((fontStyle & mxConstants.FONT_ITALIC) == mxConstants.FONT_ITALIC)
 			{
