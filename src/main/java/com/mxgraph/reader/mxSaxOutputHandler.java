@@ -1,6 +1,6 @@
 package com.mxgraph.reader;
 
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.Map;
 
 import org.xml.sax.Attributes;
@@ -26,7 +26,7 @@ public class mxSaxOutputHandler extends DefaultHandler
 	/**
 	 * 
 	 */
-	protected transient Map<String, IElementHandler> handlers = new Hashtable<String, IElementHandler>();
+	protected transient Map<String, IElementHandler> handlers = new HashMap<>();
 
 	/**
 	 * 

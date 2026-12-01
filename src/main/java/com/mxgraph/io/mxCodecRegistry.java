@@ -5,9 +5,10 @@ package com.mxgraph.io;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -20,6 +21,11 @@ import com.mxgraph.model.mxGraphModel.mxVisibleChange;
 /**
  * Singleton class that acts as a global registry for codecs. See
  * {@link mxCodec} for an example.
+ * 
+ * Names read from XML are only resolved to classes that are allowed: classes
+ * whose package was added with {@link #addPackage(String)} or that were
+ * added with {@link #addAllowedClass(String)}. Any other name is never
+ * loaded nor instantiated.
  */
 public class mxCodecRegistry
 {
@@ -29,18 +35,25 @@ public class mxCodecRegistry
 	/**
 	 * Maps from constructor names to codecs.
 	 */
-	protected static Hashtable<String, mxObjectCodec> codecs = new Hashtable<String, mxObjectCodec>();
+	protected static Map<String, mxObjectCodec> codecs = new ConcurrentHashMap<>();
 
 	/**
 	 * Maps from classnames to codecnames.
 	 */
-	protected static Hashtable<String, String> aliases = new Hashtable<String, String>();
+	protected static Map<String, String> aliases = new ConcurrentHashMap<>();
 
 	/**
 	 * Holds the list of known packages. Packages are used to prefix short
-	 * class names (eg. mxCell) in XML markup.
+	 * class names (eg. mxCell) in XML markup. Classes in these packages are
+	 * allowed to be created from XML.
 	 */
 	protected static List<String> packages = new ArrayList<String>();
+
+	/**
+	 * Fully qualified names of classes outside of {@link #packages} that are
+	 * allowed to be created from XML.
+	 */
+	protected static Set<String> allowedClasses = ConcurrentHashMap.newKeySet();
 
 	// Registers the known codecs and package names
 	static
@@ -153,6 +166,38 @@ public class mxCodecRegistry
 	}
 
 	/**
+	 * Allows the class with the given fully qualified name to be created from
+	 * XML even if its package was not added with {@link #addPackage(String)}.
+	 * 
+	 * @param classname Fully qualified name of the class, eg.
+	 * <code>com.example.Node</code>. Nested classes use <code>$</code>.
+	 */
+	public static void addAllowedClass(String classname)
+	{
+		allowedClasses.add(classname);
+	}
+
+	/**
+	 * Returns true if the class with the given fully qualified name may be
+	 * created from XML, that is, if it was added with
+	 * {@link #addAllowedClass(String)} or if its package is in the list of
+	 * known packages. Subpackages of a known package are not allowed.
+	 * 
+	 * @param classname Fully qualified name of the class.
+	 */
+	public static boolean isAllowedClass(String classname)
+	{
+		if (allowedClasses.contains(classname))
+		{
+			return true;
+		}
+
+		int dot = classname.lastIndexOf('.');
+
+		return dot > 0 && packages.contains(classname.substring(0, dot));
+	}
+
+	/**
 	 * Creates and returns a new instance for the given class name.
 	 * 
 	 * @param name Name of the class to be instantiated.
@@ -173,7 +218,7 @@ public class mxCodecRegistry
 			{
 				try
 				{
-					return clazz.newInstance();
+					return clazz.getDeclaredConstructor().newInstance();
 				}
 				catch (Exception e)
 				{
@@ -188,38 +233,49 @@ public class mxCodecRegistry
 	}
 
 	/**
-	 * Returns a class that corresponds to the given name.
+	 * Returns the allowed class that corresponds to the given name. The name
+	 * is used as is and prefixed with each known package. Names that do not
+	 * resolve to an allowed class (see {@link #isAllowedClass(String)}) are
+	 * never loaded.
 	 * 
-	 * @param name
-	 * @return Returns the class for the given name.
+	 * @param name Fully qualified or package-relative class name.
+	 * @return Returns the class for the given name or null if no allowed class
+	 * has that name.
 	 */
 	public static Class<?> getClassForName(String name)
 	{
-		try
+		Class<?> clazz = loadAllowedClass(name);
+
+		for (int i = 0; clazz == null && i < packages.size(); i++)
 		{
-			return Class.forName(name);
-		}
-		catch (Exception e)
-		{
-			log.log(Level.FINEST, "Failed to get a class object for " + name, e);
+			clazz = loadAllowedClass(packages.get(i) + "." + name);
 		}
 
-		for (int i = 0; i < packages.size(); i++)
+		if (clazz == null)
 		{
-			String s = packages.get(i);
-			String nameWithPackage = s + "." + name;
+			log.log(Level.FINEST, "Class " + name + " not found or not allowed");
+		}
 
+		return clazz;
+	}
+
+	/**
+	 * Loads the class with the given fully qualified name if it is allowed.
+	 */
+	private static Class<?> loadAllowedClass(String classname)
+	{
+		if (isAllowedClass(classname))
+		{
 			try
 			{
-				return Class.forName(nameWithPackage);
+				return Class.forName(classname);
 			}
 			catch (Exception e)
 			{
-				log.log(Level.FINEST, "Failed to get a class object for " + nameWithPackage, e);
+				log.log(Level.FINEST, "Failed to get a class object for " + classname, e);
 			}
 		}
 
-		log.log(Level.FINEST, "Class " + name + " not found");
 		return null;
 	}
 

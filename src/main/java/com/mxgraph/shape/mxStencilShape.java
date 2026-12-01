@@ -23,7 +23,7 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.ArrayList;
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -778,7 +778,7 @@ public class mxStencilShape extends mxBasicShape
 	{
 		if (style != null && style.length() > 0)
 		{
-			Map<String, Object> result = new Hashtable<String, Object>();
+			Map<String, Object> result = new HashMap<>();
 
 			if (style != null)
 			{

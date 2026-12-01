@@ -1,0 +1,52 @@
+# commit: 5bfeb73e5
+## Arquivos em src/main/java que usam Vector ou Hashtable
+Vector:    0 arquivos
+Hashtable: 34 arquivos (118 ocorrências)
+src/main/java/com/mxgraph/swing/mxGraphComponent.java:15
+src/main/java/com/mxgraph/view/mxStylesheet.java:7
+src/main/java/com/mxgraph/util/mxCurve.java:5
+src/main/java/com/mxgraph/model/mxGraphModel.java:5
+src/main/java/com/mxgraph/io/mxObjectCodec.java:5
+src/main/java/com/mxgraph/view/mxGraphView.java:4
+src/main/java/com/mxgraph/layout/hierarchical/model/mxGraphHierarchyModel.java:4
+src/main/java/com/mxgraph/canvas/mxSvgCanvas.java:4
+src/main/java/com/mxgraph/view/mxTemporaryCellStates.java:3
+src/main/java/com/mxgraph/view/mxGraph.java:3
+src/main/java/com/mxgraph/layout/hierarchical/stage/mxCoordinateAssignment.java:3
+src/main/java/com/mxgraph/io/mxStylesheetCodec.java:3
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:3
+src/main/java/com/mxgraph/io/mxCodec.java:3
+src/main/java/com/mxgraph/analysis/mxGraphAnalysis.java:3
+src/main/java/com/mxgraph/view/mxStyleRegistry.java:2
+src/main/java/com/mxgraph/util/png/mxPngTextDecoder.java:2
+src/main/java/com/mxgraph/util/mxImageBundle.java:2
+src/main/java/com/mxgraph/util/mxEventObject.java:2
+src/main/java/com/mxgraph/shape/mxStencilShape.java:2
+src/main/java/com/mxgraph/shape/mxMarkerRegistry.java:2
+src/main/java/com/mxgraph/reader/mxSaxOutputHandler.java:2
+src/main/java/com/mxgraph/reader/mxGraphViewReader.java:2
+src/main/java/com/mxgraph/reader/mxDomOutputParser.java:2
+src/main/java/com/mxgraph/layout/mxParallelEdgeLayout.java:2
+src/main/java/com/mxgraph/layout/mxOrganicLayout.java:2
+src/main/java/com/mxgraph/layout/mxFastOrganicLayout.java:2
+src/main/java/com/mxgraph/canvas/mxVmlCanvas.java:2
+src/main/java/com/mxgraph/canvas/mxHtmlCanvas.java:2
+src/main/java/com/mxgraph/canvas/mxBasicCanvas.java:2
+src/main/java/com/mxgraph/analysis/mxUnionFind.java:2
+src/main/java/com/mxgraph/analysis/mxFibonacciHeap.java:2
+src/main/java/com/mxgraph/swing/handler/mxCellMarker.java:1
+src/main/java/com/mxgraph/reader/mxGraphViewImageReader.java:1
+
+## Chamadas a Class.newInstance() (depreciado desde Java 9)
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:176:					return clazz.newInstance();
+src/main/java/com/mxgraph/io/mxObjectCodec.java:202:				obj = template.getClass().newInstance();
+
+## Resolução de nomes de classe vindos do XML (mxCodecRegistry.getClassForName)
+200:			return Class.forName(name);
+214:				return Class.forName(nameWithPackage);
+
+## Mapas globais (static) dos registros
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:32:	protected static Hashtable<String, mxObjectCodec> codecs = new Hashtable<String, mxObjectCodec>();
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:37:	protected static Hashtable<String, String> aliases = new Hashtable<String, String>();
+src/main/java/com/mxgraph/view/mxStyleRegistry.java:22:	protected static Map<String, Object> values = new Hashtable<String, Object>();
+src/main/java/com/mxgraph/shape/mxMarkerRegistry.java:21:	protected static Map<String, mxIMarker> markers = new Hashtable<String, mxIMarker>();

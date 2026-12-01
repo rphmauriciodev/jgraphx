@@ -6,7 +6,7 @@ package com.mxgraph.util;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -980,8 +980,8 @@ public class mxCurve
 			corePoints[count++] = point;
 		}
 
-		points = new Hashtable<String, mxPoint[]>();
-		curveLengths = new Hashtable<String, Double>();
+		points = new HashMap<>();
+		curveLengths = new HashMap<>();
 		points.put(CORE_CURVE, corePoints);
 		curveLengths.put(CORE_CURVE, lengthSpline);
 
@@ -993,7 +993,7 @@ public class mxCurve
 			coreIntervalsArray[count++] = tempInterval.doubleValue();
 		}
 
-		intervals = new Hashtable<String, double[]>();
+		intervals = new HashMap<>();
 		intervals.put(CORE_CURVE, coreIntervalsArray);
 
 		valid = true;
@@ -1245,7 +1245,7 @@ public class mxCurve
 		if (pointsChanged)
 		{
 			guidePoints = new ArrayList<mxPoint>(newPoints);
-			points = new Hashtable<String, mxPoint[]>();
+			points = new HashMap<>();
 			valid = false;
 		}
 	}

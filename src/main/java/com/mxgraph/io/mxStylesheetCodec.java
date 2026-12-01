@@ -3,7 +3,7 @@
  */
 package com.mxgraph.io;
 
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
@@ -149,11 +149,11 @@ public class mxStylesheetCodec extends mxObjectCodec
 
 						if (style == null)
 						{
-							style = new Hashtable<String, Object>();
+							style = new HashMap<>();
 						}
 						else
 						{
-							style = new Hashtable<String, Object>(style);
+							style = new HashMap<>(style);
 						}
 
 						Node entry = node.getFirstChild();

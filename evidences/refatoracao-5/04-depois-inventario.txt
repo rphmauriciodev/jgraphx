@@ -1,0 +1,18 @@
+# commit: 5bfeb73e5 + alterações da refatoração 5 (não commitadas)
+## Arquivos em src/main/java que usam Vector ou Hashtable
+Vector:    0 arquivos
+Hashtable: 0 arquivos (0 ocorrências)
+
+## Chamadas a Class.newInstance() (depreciado desde Java 9)
+(nenhuma)
+
+## Resolução de nomes de classe vindos do XML (mxCodecRegistry.getClassForName)
+267:		if (isAllowedClass(classname))
+271:				return Class.forName(classname);
+
+## Mapas globais (static) dos registros
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:38:	protected static Map<String, mxObjectCodec> codecs = new ConcurrentHashMap<>();
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:43:	protected static Map<String, String> aliases = new ConcurrentHashMap<>();
+src/main/java/com/mxgraph/io/mxCodecRegistry.java:56:	protected static Set<String> allowedClasses = ConcurrentHashMap.newKeySet();
+src/main/java/com/mxgraph/view/mxStyleRegistry.java:22:	protected static Map<String, Object> values = new ConcurrentHashMap<>();
+src/main/java/com/mxgraph/shape/mxMarkerRegistry.java:21:	protected static Map<String, mxIMarker> markers = new ConcurrentHashMap<>();
