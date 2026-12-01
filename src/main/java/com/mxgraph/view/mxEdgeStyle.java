@@ -778,493 +778,638 @@ public class mxEdgeStyle
 	public static double hozBendProportion = 0.5;
 
 	/**
-	 * An orthogonal connector that avoids connecting vertices and 
-	 * respects port constraints
-	 */
-	public static mxEdgeStyleFunction OrthConnector = new mxEdgeStyleFunction()
-	{
-
-		/* (non-Javadoc)
-		 * @see com.mxgraph.view.mxEdgeStyle.mxEdgeStyleFunction#apply(com.mxgraph.view.mxCellState, com.mxgraph.view.mxCellState, com.mxgraph.view.mxCellState, java.util.List, java.util.List)
-		 */
-		public void apply(mxCellState state, mxCellState source,
-				mxCellState target, List<mxPoint> points, List<mxPoint> result)
-		{
-			mxGraph graph = state.view.graph;
-			boolean sourceEdge = source == null ? false : graph.getModel().isEdge(source.cell);
-			boolean targetEdge = target == null ? false : graph.getModel().isEdge(target.cell);
-
-			if ((points != null && points.size() > 0) || (sourceEdge) || (targetEdge))
-			{
-				mxEdgeStyle.SegmentConnector.apply(state, source, target, points, result);
-				return;
-			}
-
-			if (source != null && target != null)
-			{
-				double scaledOrthBuffer = orthBuffer
-						* state.getView().getScale();
-				// Determine the side(s) of the source and target vertices
-				// that the edge may connect to
-				// portConstraint -> [source, target];
-				int portConstraint[] = new int[2];
-				portConstraint[0] = mxUtils.getPortConstraints(source, state,
-						true);
-				portConstraint[1] = mxUtils.getPortConstraints(target, state,
-						false);
-
-				// dir -> [source, target] initial direction leaving vertices
-				int dir[] = new int[2];
-
-				// Work out which faces of the vertices present against each other
-				// in a way that would allow a 3-segment connection if port constraints
-				// permitted.
-				// geo -> [source, target] [x, y, width, height]
-				double[][] geo = new double[2][4];
-				geo[0][0] = source.getX();
-				geo[0][1] = source.getY();
-				geo[0][2] = source.getWidth();
-				geo[0][3] = source.getHeight();
-
-				geo[1][0] = target.getX();
-				geo[1][1] = target.getY();
-				geo[1][2] = target.getWidth();
-				geo[1][3] = target.getHeight();
-
-				for (int i = 0; i < 2; i++)
-				{
-					limits[i][1] = geo[i][0] - scaledOrthBuffer;
-					limits[i][2] = geo[i][1] - scaledOrthBuffer;
-					limits[i][4] = geo[i][0] + geo[i][2] + scaledOrthBuffer;
-					limits[i][8] = geo[i][1] + geo[i][3] + scaledOrthBuffer;
-				}
-
-				// Work out which quad the target is in
-				double sourceCenX = geo[0][0] + geo[0][2] / 2.0;
-				double sourceCenY = geo[0][1] + geo[0][3] / 2.0;
-				double targetCenX = geo[1][0] + geo[1][2] / 2.0;
-				double targetCenY = geo[1][1] + geo[1][3] / 2.0;
-
-				double dx = sourceCenX - targetCenX;
-				double dy = sourceCenY - targetCenY;
-
-				int quad = 0;
-
-				if (dx < 0)
-				{
-					if (dy < 0)
-					{
-						quad = 2;
-					}
-					else
-					{
-						quad = 1;
-					}
-				}
-				else
-				{
-					if (dy <= 0)
-					{
-						quad = 3;
-
-						// Special case on x = 0 and negative y
-						if (dx == 0)
-						{
-							quad = 2;
-						}
-					}
-
-				}
-
-				// Check for connection constraints
-				mxPoint p0 = state.getAbsolutePoint(0);
-				mxPoint pe = state.getAbsolutePoint(state
-						.getAbsolutePointCount() - 1);
-				mxPoint currentTerm = p0;
-
-				// constraint[source, target] [x, y]
-				double constraint[][] = new double[][] { { 0.5, 0.5 },
-						{ 0.5, 0.5 } };
-
-				for (int i = 0; i < 2; i++)
-				{
-					if (currentTerm != null)
-					{
-						constraint[i][0] = (currentTerm.getX() - geo[i][0])
-								/ geo[i][2];
-
-						if (constraint[i][0] < 0.01)
-						{
-							dir[i] = mxConstants.DIRECTION_MASK_WEST;
-						}
-						else if (constraint[i][0] > 0.99)
-						{
-							dir[i] = mxConstants.DIRECTION_MASK_EAST;
-						}
-
-						constraint[i][1] = (currentTerm.getY() - geo[i][1])
-								/ geo[i][3];
-
-						if (constraint[i][1] < 0.01)
-						{
-							dir[i] = mxConstants.DIRECTION_MASK_NORTH;
-						}
-						else if (constraint[i][1] > 0.99)
-						{
-							dir[i] = mxConstants.DIRECTION_MASK_SOUTH;
-						}
-					}
-
-					currentTerm = pe;
-				}
-
-				double sourceTopDist = geo[0][1] - (geo[1][1] + geo[1][3]);
-				double sourceLeftDist = geo[0][0] - (geo[1][0] + geo[1][2]);
-				double sourceBottomDist = geo[1][1] - (geo[0][1] + geo[0][3]);
-				double sourceRightDist = geo[1][0] - (geo[0][0] + geo[0][2]);
-
-				vertexSeperations[1] = Math.max(sourceLeftDist - 2
-						* scaledOrthBuffer, 0);
-				vertexSeperations[2] = Math.max(sourceTopDist - 2
-						* scaledOrthBuffer, 0);
-				vertexSeperations[4] = Math.max(sourceBottomDist - 2
-						* scaledOrthBuffer, 0);
-				vertexSeperations[3] = Math.max(sourceRightDist - 2
-						* scaledOrthBuffer, 0);
-
-				//==============================================================
-				// Start of source and target direction determination
-
-				// Work through the preferred orientations by relative positioning
-				// of the vertices and list them in preferred and available order
-				int dirPref[] = new int[2];
-				int horPref[] = new int[2];
-				int vertPref[] = new int[2];
-
-				horPref[0] = sourceLeftDist >= sourceRightDist ? mxConstants.DIRECTION_MASK_WEST
-						: mxConstants.DIRECTION_MASK_EAST;
-				vertPref[0] = sourceTopDist >= sourceBottomDist ? mxConstants.DIRECTION_MASK_NORTH
-						: mxConstants.DIRECTION_MASK_SOUTH;
-
-				horPref[1] = mxUtils.reversePortConstraints(horPref[0]);
-				vertPref[1] = mxUtils.reversePortConstraints(vertPref[0]);
-
-				double preferredHorizDist = sourceLeftDist >= sourceRightDist ? sourceLeftDist
-						: sourceRightDist;
-				double preferredVertDist = sourceTopDist >= sourceBottomDist ? sourceTopDist
-						: sourceBottomDist;
-
-				int prefOrdering[][] = new int[2][2];
-				boolean preferredOrderSet = false;
-
-				// If the preferred port isn't available, switch it
-				for (int i = 0; i < 2; i++)
-				{
-					if (dir[i] != 0x0)
-					{
-						continue;
-					}
-
-					if ((horPref[i] & portConstraint[i]) == 0)
-					{
-						horPref[i] = mxUtils.reversePortConstraints(horPref[i]);
-					}
-
-					if ((vertPref[i] & portConstraint[i]) == 0)
-					{
-						vertPref[i] = mxUtils
-								.reversePortConstraints(vertPref[i]);
-					}
-
-					prefOrdering[i][0] = vertPref[i];
-					prefOrdering[i][1] = horPref[i];
-				}
-
-				if (preferredVertDist > scaledOrthBuffer * 2
-						&& preferredHorizDist > scaledOrthBuffer * 2)
-				{
-					// Possibility of two segment edge connection
-					if (((horPref[0] & portConstraint[0]) > 0)
-							&& ((vertPref[1] & portConstraint[1]) > 0))
-					{
-						prefOrdering[0][0] = horPref[0];
-						prefOrdering[0][1] = vertPref[0];
-						prefOrdering[1][0] = vertPref[1];
-						prefOrdering[1][1] = horPref[1];
-						preferredOrderSet = true;
-					}
-					else if (((vertPref[0] & portConstraint[0]) > 0)
-							&& ((horPref[1] & portConstraint[1]) > 0))
-					{
-						prefOrdering[0][0] = vertPref[0];
-						prefOrdering[0][1] = horPref[0];
-						prefOrdering[1][0] = horPref[1];
-						prefOrdering[1][1] = vertPref[1];
-						preferredOrderSet = true;
-					}
-				}
-				if (preferredVertDist > scaledOrthBuffer * 2
-						&& !preferredOrderSet)
-				{
-					prefOrdering[0][0] = vertPref[0];
-					prefOrdering[0][1] = horPref[0];
-					prefOrdering[1][0] = vertPref[1];
-					prefOrdering[1][1] = horPref[1];
-					preferredOrderSet = true;
-
-				}
-				if (preferredHorizDist > scaledOrthBuffer * 2
-						&& !preferredOrderSet)
-				{
-					prefOrdering[0][0] = horPref[0];
-					prefOrdering[0][1] = vertPref[0];
-					prefOrdering[1][0] = horPref[1];
-					prefOrdering[1][1] = vertPref[1];
-					preferredOrderSet = true;
-				}
-
-				// The source and target prefs are now an ordered list of
-				// the preferred port selections
-				// It the list can contain gaps, compact it
-
-				for (int i = 0; i < 2; i++)
-				{
-					if (dir[i] != 0x0)
-					{
-						continue;
-					}
-
-					if ((prefOrdering[i][0] & portConstraint[i]) == 0)
-					{
-						prefOrdering[i][0] = prefOrdering[i][1];
-					}
-
-					dirPref[i] = prefOrdering[i][0] & portConstraint[i];
-					dirPref[i] |= (prefOrdering[i][1] & portConstraint[i]) << 8;
-					dirPref[i] |= (prefOrdering[1 - i][i] & portConstraint[i]) << 16;
-					dirPref[i] |= (prefOrdering[1 - i][1 - i] & portConstraint[i]) << 24;
-
-					if ((dirPref[i] & 0xF) == 0)
-					{
-						dirPref[i] = dirPref[i] << 8;
-					}
-					if ((dirPref[i] & 0xF00) == 0)
-					{
-						dirPref[i] = (dirPref[i] & 0xF) | dirPref[i] >> 8;
-					}
-					if ((dirPref[i] & 0xF0000) == 0)
-					{
-						dirPref[i] = (dirPref[i] & 0xFFFF)
-								| ((dirPref[i] & 0xF000000) >> 8);
-					}
-
-					dir[i] = dirPref[i] & 0xF;
-
-					if (portConstraint[i] == mxConstants.DIRECTION_MASK_WEST
-							|| portConstraint[i] == mxConstants.DIRECTION_MASK_NORTH
-							|| portConstraint[i] == mxConstants.DIRECTION_MASK_EAST
-							|| portConstraint[i] == mxConstants.DIRECTION_MASK_SOUTH)
-					{
-						dir[i] = portConstraint[i];
-					}
-				}
-
-				//==============================================================
-				// End of source and target direction determination
-
-				int[] routePattern = getRoutePattern(dir, quad, dx, dy);
-
-				if (dx == 0 || dy == 0)
-				{
-
-				}
-
-				wayPoints1[0][0] = geo[0][0];
-				wayPoints1[0][1] = geo[0][1];
-
-				switch (dir[0])
-				{
-					case mxConstants.DIRECTION_MASK_WEST:
-						wayPoints1[0][0] -= scaledOrthBuffer;
-						wayPoints1[0][1] += constraint[0][1] * geo[0][3];
-						break;
-					case mxConstants.DIRECTION_MASK_SOUTH:
-						wayPoints1[0][0] += constraint[0][0] * geo[0][2];
-						wayPoints1[0][1] += geo[0][3] + scaledOrthBuffer;
-						break;
-					case mxConstants.DIRECTION_MASK_EAST:
-						wayPoints1[0][0] += geo[0][2] + scaledOrthBuffer;
-						wayPoints1[0][1] += constraint[0][1] * geo[0][3];
-						break;
-					case mxConstants.DIRECTION_MASK_NORTH:
-						wayPoints1[0][0] += constraint[0][0] * geo[0][2];
-						wayPoints1[0][1] -= scaledOrthBuffer;
-						break;
-				}
-
-				int currentIndex = 0;
-
-				int lastOrientation = (dir[0] & (mxConstants.DIRECTION_MASK_EAST | mxConstants.DIRECTION_MASK_WEST)) > 0 ? 0
-						: 1;
-				int currentOrientation = 0;
-
-				for (int i = 0; i < routePattern.length; i++)
-				{
-					int nextDirection = routePattern[i] & 0xF;
-
-					// Rotate the index of this direction by the quad
-					// to get the real direction
-					int directionIndex = nextDirection == mxConstants.DIRECTION_MASK_EAST ? 3
-							: nextDirection;
-
-					directionIndex += quad;
-
-					if (directionIndex > 4)
-					{
-						directionIndex -= 4;
-					}
-
-					double[] direction = dirVectors[directionIndex - 1];
-
-					currentOrientation = (directionIndex % 2 > 0) ? 0 : 1;
-					// Only update the current index if the point moved
-					// in the direction of the current segment move,
-					// otherwise the same point is moved until there is 
-					// a segment direction change
-					if (currentOrientation != lastOrientation)
-					{
-						currentIndex++;
-						// Copy the previous way point into the new one
-						// We can't base the new position on index - 1
-						// because sometime elbows turn out not to exist,
-						// then we'd have to rewind.
-						wayPoints1[currentIndex][0] = wayPoints1[currentIndex - 1][0];
-						wayPoints1[currentIndex][1] = wayPoints1[currentIndex - 1][1];
-					}
-
-					boolean tar = (routePattern[i] & TARGET_MASK) > 0;
-					boolean sou = (routePattern[i] & SOURCE_MASK) > 0;
-					int side = (routePattern[i] & SIDE_MASK) >> 5;
-					side = side << quad;
-
-					if (side > 0xF)
-					{
-						side = side >> 4;
-					}
-
-					boolean center = (routePattern[i] & CENTER_MASK) > 0;
-
-					if ((sou || tar) && side < 9)
-					{
-						double limit = 0;
-						int souTar = sou ? 0 : 1;
-
-						if (center && currentOrientation == 0)
-						{
-							limit = geo[souTar][0] + constraint[souTar][0]
-									* geo[souTar][2];
-						}
-						else if (center)
-						{
-							limit = geo[souTar][1] + constraint[souTar][1]
-									* geo[souTar][3];
-						}
-						else
-						{
-							limit = limits[souTar][side];
-						}
-
-						if (currentOrientation == 0)
-						{
-							double lastX = wayPoints1[currentIndex][0];
-							double deltaX = (limit - lastX) * direction[0];
-
-							if (deltaX > 0)
-							{
-								wayPoints1[currentIndex][0] += direction[0]
-										* deltaX;
-							}
-						}
-						else
-						{
-							double lastY = wayPoints1[currentIndex][1];
-							double deltaY = (limit - lastY) * direction[1];
-
-							if (deltaY > 0)
-							{
-								wayPoints1[currentIndex][1] += direction[1]
-										* deltaY;
-							}
-						}
-					}
-
-					else if (center)
-					{
-						// Which center we're travelling to depend on the current direction
-						wayPoints1[currentIndex][0] += direction[0]
-								* Math.abs(vertexSeperations[directionIndex] / 2);
-						wayPoints1[currentIndex][1] += direction[1]
-								* Math.abs(vertexSeperations[directionIndex] / 2);
-					}
-
-					if (currentIndex > 0
-							&& wayPoints1[currentIndex][currentOrientation] == wayPoints1[currentIndex - 1][currentOrientation])
-					{
-						currentIndex--;
-					}
-					else
-					{
-						lastOrientation = currentOrientation;
-					}
-				}
-
-				for (int i = 0; i <= currentIndex; i++)
-				{
-					result.add(new mxPoint(wayPoints1[i][0], wayPoints1[i][1]));
-				}
-
-			}
-		}
-
-		/**
-		 * Hook method to return the routing pattern for the given state
-		 * @param dir 
-		 * @param quad 
-		 * @param dx 
-		 * @param dy 
-		 * @return
-		 */
-		protected int[] getRoutePattern(int[] dir, double quad, double dx,
-				double dy)
-		{
-			int sourceIndex = dir[0] == mxConstants.DIRECTION_MASK_EAST ? 3
-					: dir[0];
-			int targetIndex = dir[1] == mxConstants.DIRECTION_MASK_EAST ? 3
-					: dir[1];
-
-			sourceIndex -= quad;
-			targetIndex -= quad;
-
-			if (sourceIndex < 1)
-			{
-				sourceIndex += 4;
-			}
-			if (targetIndex < 1)
-			{
-				targetIndex += 4;
-			}
-
-			int[] result = routePatterns[sourceIndex - 1][targetIndex - 1];
-
-			if (dx == 0 || dy == 0)
-			{
-				if (inlineRoutePatterns[sourceIndex - 1][targetIndex - 1] != null)
-				{
-					result = inlineRoutePatterns[sourceIndex - 1][targetIndex - 1];
-				}
-			}
-
-			return result;
-		}
-	};
+ * Um conector ortogonal que evita conectar vértices entre si e
+ * respeita as restrições das portas de conexão.
+ */
+public static mxEdgeStyleFunction OrthConnector = new mxEdgeStyleFunction()
+{
+
+    /* (não-Javadoc)
+     * @see com.mxgraph.view.mxEdgeStyle.mxEdgeStyleFunction#apply(com.mxgraph.view.mxCellState, com.mxgraph.view.mxCellState, com.mxgraph.view.mxCellState, java.util.List, java.util.List)
+     */
+    public void apply(mxCellState state, mxCellState source,
+            mxCellState target, List<mxPoint> points, List<mxPoint> result)
+    {
+        if (usesSegmentConnector(state, source, target, points))
+        {
+            mxEdgeStyle.SegmentConnector.apply(state, source, target, points, result);
+            return;
+        }
+
+        if (source == null || target == null)
+        {
+            return;
+        }
+
+        OrthogonalRoute route = new OrthogonalRoute(state, source, target);
+        route.chooseDirections();
+
+        int[] routePattern = getRoutePattern(route.dir, route.quad, route.dx,
+                route.dy);
+        route.addWayPoints(routePattern, result);
+    }
+
+    /**
+     * Os pontos de controle e as extremidades das conexões não são
+     * tratados pelo roteador ortogonal. Eles são delegados ao
+     * conector de segmentos.
+     */
+    private boolean usesSegmentConnector(mxCellState state,
+            mxCellState source, mxCellState target, List<mxPoint> points)
+    {
+        mxIGraphModel model = state.view.graph.getModel();
+        boolean sourceEdge = source != null && model.isEdge(source.cell);
+        boolean targetEdge = target != null && model.isEdge(target.cell);
+
+        return (points != null && points.size() > 0) || sourceEdge
+                || targetEdge;
+    }
+
+    /**
+     * Método de extensão que retorna o padrão de roteamento para o
+     * estado informado.
+     * @param dir
+     * @param quad
+     * @param dx
+     * @param dy
+     * @return
+     */
+    protected int[] getRoutePattern(int[] dir, double quad, double dx,
+            double dy)
+    {
+        int sourceIndex = dir[0] == mxConstants.DIRECTION_MASK_EAST ? 3
+                : dir[0];
+        int targetIndex = dir[1] == mxConstants.DIRECTION_MASK_EAST ? 3
+                : dir[1];
+
+        sourceIndex -= quad;
+        targetIndex -= quad;
+
+        if (sourceIndex < 1)
+        {
+            sourceIndex += 4;
+        }
+        if (targetIndex < 1)
+        {
+            targetIndex += 4;
+        }
+
+        int[] result = routePatterns[sourceIndex - 1][targetIndex - 1];
+
+        if (dx == 0 || dy == 0)
+        {
+            if (inlineRoutePatterns[sourceIndex - 1][targetIndex - 1] != null)
+            {
+                result = inlineRoutePatterns[sourceIndex - 1][targetIndex - 1];
+            }
+        }
+
+        return result;
+    }
+};
+
+/**
+ * Calcula uma única rota ortogonal entre dois vértices para o
+ * {@link #OrthConnector} (substituição do método por um objeto de método).
+ *
+ * O cálculo ocorre em duas etapas:
+ * {@link #chooseDirections()} determina em quais direções a conexão
+ * sai da origem e do destino, enquanto {@link #addWayPoints(int[], List)}
+ * percorre o padrão de roteamento correspondente a essas direções.
+ *
+ * Os arrays estáticos compartilhados de trabalho {@link #limits},
+ * {@link #vertexSeperations} e {@link #wayPoints1} continuam sendo
+ * preenchidos como anteriormente.
+ */
+private static final class OrthogonalRoute
+{
+    private final mxCellState state;
+
+    private final double scaledOrthBuffer;
+
+    /** Restrição da porta de conexão -> [origem, destino] */
+    private final int[] portConstraint = new int[2];
+
+    /** direção -> [origem, destino]: direção inicial de saída dos vértices */
+    final int[] dir = new int[2];
+
+    /** geometria -> [origem, destino] [x, y, largura, altura] */
+    final double[][] geo = new double[2][4];
+
+    /** restrição -> [origem, destino] [x, y] em relação ao vértice */
+    private final double[][] constraint = new double[][] { { 0.5, 0.5 },
+            { 0.5, 0.5 } };
+
+    /** Quadrante (0-3) da origem em relação ao destino */
+    final int quad;
+
+    final double dx;
+
+    final double dy;
+
+    private double sourceTopDist;
+
+    private double sourceLeftDist;
+
+    private double sourceBottomDist;
+
+    private double sourceRightDist;
+
+    private final int[] horPref = new int[2];
+
+    private final int[] vertPref = new int[2];
+
+    private double preferredHorizDist;
+
+    private double preferredVertDist;
+
+    private final int[][] prefOrdering = new int[2][2];
+
+    /** Índice do último ponto intermediário escrito em wayPoints1 */
+    private int currentIndex = 0;
+
+    /** 0 se o último segmento foi horizontal, 1 se foi vertical */
+    private int lastOrientation;
+
+    OrthogonalRoute(mxCellState state, mxCellState source,
+            mxCellState target)
+    {
+        this.state = state;
+        scaledOrthBuffer = orthBuffer * state.getView().getScale();
+
+        // Determina o(s) lado(s) dos vértices de origem e destino
+        // aos quais a conexão pode ser ligada.
+        portConstraint[0] = mxUtils.getPortConstraints(source, state, true);
+        portConstraint[1] = mxUtils.getPortConstraints(target, state, false);
+
+        readGeometry(source, 0);
+        readGeometry(target, 1);
+        updateLimits();
+
+        // Determina em qual quadrante o destino está localizado.
+        dx = centerX(0) - centerX(1);
+        dy = centerY(0) - centerY(1);
+        quad = computeQuad(dx, dy);
+
+        readTerminalConstraints();
+        computeVertexSeparations();
+    }
+
+    private void readGeometry(mxCellState vertex, int index)
+    {
+        geo[index][0] = vertex.getX();
+        geo[index][1] = vertex.getY();
+        geo[index][2] = vertex.getWidth();
+        geo[index][3] = vertex.getHeight();
+    }
+
+    private void updateLimits()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            limits[i][1] = geo[i][0] - scaledOrthBuffer;
+            limits[i][2] = geo[i][1] - scaledOrthBuffer;
+            limits[i][4] = geo[i][0] + geo[i][2] + scaledOrthBuffer;
+            limits[i][8] = geo[i][1] + geo[i][3] + scaledOrthBuffer;
+        }
+    }
+
+    private double centerX(int index)
+    {
+        return geo[index][0] + geo[index][2] / 2.0;
+    }
+
+    private double centerY(int index)
+    {
+        return geo[index][1] + geo[index][3] / 2.0;
+    }
+
+    private static int computeQuad(double dx, double dy)
+    {
+        if (dx < 0)
+        {
+            return (dy < 0) ? 2 : 1;
+        }
+
+        if (dy <= 0)
+        {
+            // Caso especial em que x = 0 e y é negativo.
+            return (dx == 0) ? 2 : 3;
+        }
+
+        return 0;
+    }
+
+    /**
+     * Verifica as restrições de conexão: um ponto terminal localizado
+     * na borda de seu vértice determina a direção na qual a conexão
+     * deve sair dele.
+     */
+    private void readTerminalConstraints()
+    {
+        mxPoint p0 = state.getAbsolutePoint(0);
+        mxPoint pe = state.getAbsolutePoint(state.getAbsolutePointCount() - 1);
+        mxPoint[] terminals = new mxPoint[] { p0, pe };
+
+        for (int i = 0; i < 2; i++)
+        {
+            if (terminals[i] != null)
+            {
+                readTerminalConstraint(i, terminals[i]);
+            }
+        }
+    }
+
+    private void readTerminalConstraint(int i, mxPoint terminal)
+    {
+        constraint[i][0] = (terminal.getX() - geo[i][0]) / geo[i][2];
+
+        if (constraint[i][0] < 0.01)
+        {
+            dir[i] = mxConstants.DIRECTION_MASK_WEST;
+        }
+        else if (constraint[i][0] > 0.99)
+        {
+            dir[i] = mxConstants.DIRECTION_MASK_EAST;
+        }
+
+        constraint[i][1] = (terminal.getY() - geo[i][1]) / geo[i][3];
+
+        if (constraint[i][1] < 0.01)
+        {
+            dir[i] = mxConstants.DIRECTION_MASK_NORTH;
+        }
+        else if (constraint[i][1] > 0.99)
+        {
+            dir[i] = mxConstants.DIRECTION_MASK_SOUTH;
+        }
+    }
+
+    private void computeVertexSeparations()
+    {
+        sourceTopDist = geo[0][1] - (geo[1][1] + geo[1][3]);
+        sourceLeftDist = geo[0][0] - (geo[1][0] + geo[1][2]);
+        sourceBottomDist = geo[1][1] - (geo[0][1] + geo[0][3]);
+        sourceRightDist = geo[1][0] - (geo[0][0] + geo[0][2]);
+
+        vertexSeperations[1] = Math.max(sourceLeftDist - 2
+                * scaledOrthBuffer, 0);
+        vertexSeperations[2] = Math.max(sourceTopDist - 2
+                * scaledOrthBuffer, 0);
+        vertexSeperations[4] = Math.max(sourceBottomDist - 2
+                * scaledOrthBuffer, 0);
+        vertexSeperations[3] = Math.max(sourceRightDist - 2
+                * scaledOrthBuffer, 0);
+    }
+
+    //==================================================================
+    // Determinação das direções de origem e destino
+
+    /**
+     * Percorre as orientações preferenciais com base no posicionamento
+     * relativo dos vértices e preenche dir com a direção na qual a
+     * conexão sai da origem e do destino.
+     */
+    void chooseDirections()
+    {
+        readSidePreferences();
+        makePreferredPortsAvailable();
+        chooseSideOrdering();
+        resolveDirections();
+    }
+
+    private void readSidePreferences()
+    {
+        horPref[0] = sourceLeftDist >= sourceRightDist ? mxConstants.DIRECTION_MASK_WEST
+                : mxConstants.DIRECTION_MASK_EAST;
+        vertPref[0] = sourceTopDist >= sourceBottomDist ? mxConstants.DIRECTION_MASK_NORTH
+                : mxConstants.DIRECTION_MASK_SOUTH;
+
+        horPref[1] = mxUtils.reversePortConstraints(horPref[0]);
+        vertPref[1] = mxUtils.reversePortConstraints(vertPref[0]);
+
+        preferredHorizDist = sourceLeftDist >= sourceRightDist ? sourceLeftDist
+                : sourceRightDist;
+        preferredVertDist = sourceTopDist >= sourceBottomDist ? sourceTopDist
+                : sourceBottomDist;
+    }
+
+    /** Se a porta preferencial não estiver disponível, substitui-a. */
+    private void makePreferredPortsAvailable()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            if (dir[i] != 0x0)
+            {
+                continue;
+            }
+
+            horPref[i] = availableOrReversed(horPref[i], portConstraint[i]);
+            vertPref[i] = availableOrReversed(vertPref[i], portConstraint[i]);
+
+            prefOrdering[i][0] = vertPref[i];
+            prefOrdering[i][1] = horPref[i];
+        }
+    }
+
+    private static int availableOrReversed(int preference, int portConstraint)
+    {
+        return (preference & portConstraint) == 0 ? mxUtils
+                .reversePortConstraints(preference) : preference;
+    }
+
+    private void chooseSideOrdering()
+    {
+        boolean verticalRoom = preferredVertDist > scaledOrthBuffer * 2;
+        boolean horizontalRoom = preferredHorizDist > scaledOrthBuffer * 2;
+
+        if (verticalRoom && horizontalRoom && useTwoSegmentOrdering())
+        {
+            return;
+        }
+
+        if (verticalRoom)
+        {
+            setOrdering(vertPref[0], horPref[0], vertPref[1], horPref[1]);
+        }
+        else if (horizontalRoom)
+        {
+            setOrdering(horPref[0], vertPref[0], horPref[1], vertPref[1]);
+        }
+    }
+
+    /**
+     * Possibilidade de conexão da aresta utilizando dois segmentos:
+     * essa opção só é utilizada quando as restrições das portas
+     * de conexão permitem.
+     */
+    private boolean useTwoSegmentOrdering()
+    {
+        if (((horPref[0] & portConstraint[0]) > 0)
+                && ((vertPref[1] & portConstraint[1]) > 0))
+        {
+            setOrdering(horPref[0], vertPref[0], vertPref[1], horPref[1]);
+            return true;
+        }
+
+        if (((vertPref[0] & portConstraint[0]) > 0)
+                && ((horPref[1] & portConstraint[1]) > 0))
+        {
+            setOrdering(vertPref[0], horPref[0], horPref[1], vertPref[1]);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void setOrdering(int source0, int source1, int target0,
+            int target1)
+    {
+        prefOrdering[0][0] = source0;
+        prefOrdering[0][1] = source1;
+        prefOrdering[1][0] = target0;
+        prefOrdering[1][1] = target1;
+    }
+
+    /**
+     * As preferências de origem e destino agora formam uma lista
+     * ordenada de seleções preferenciais de portas de conexão.
+     * Essa lista pode conter lacunas; compacte-a.
+     */
+    private void resolveDirections()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            if (dir[i] != 0x0)
+            {
+                continue;
+            }
+
+            if ((prefOrdering[i][0] & portConstraint[i]) == 0)
+            {
+                prefOrdering[i][0] = prefOrdering[i][1];
+            }
+
+            dir[i] = compactPreferences(i) & 0xF;
+
+            if (isSingleDirection(portConstraint[i]))
+            {
+                dir[i] = portConstraint[i];
+            }
+        }
+    }
+
+    private int compactPreferences(int i)
+    {
+        int dirPref = prefOrdering[i][0] & portConstraint[i];
+        dirPref |= (prefOrdering[i][1] & portConstraint[i]) << 8;
+        dirPref |= (prefOrdering[1 - i][i] & portConstraint[i]) << 16;
+        dirPref |= (prefOrdering[1 - i][1 - i] & portConstraint[i]) << 24;
+
+        if ((dirPref & 0xF) == 0)
+        {
+            dirPref = dirPref << 8;
+        }
+        if ((dirPref & 0xF00) == 0)
+        {
+            dirPref = (dirPref & 0xF) | dirPref >> 8;
+        }
+        if ((dirPref & 0xF0000) == 0)
+        {
+            dirPref = (dirPref & 0xFFFF) | ((dirPref & 0xF000000) >> 8);
+        }
+
+        return dirPref;
+    }
+
+    private static boolean isSingleDirection(int portConstraint)
+    {
+        return portConstraint == mxConstants.DIRECTION_MASK_WEST
+                || portConstraint == mxConstants.DIRECTION_MASK_NORTH
+                || portConstraint == mxConstants.DIRECTION_MASK_EAST
+                || portConstraint == mxConstants.DIRECTION_MASK_SOUTH;
+    }
+
+    //==================================================================
+    // Pontos intermediários da rota
+
+    /**
+     * Percorre o padrão de roteamento e adiciona os pontos intermediários
+     * resultantes à lista de resultados.
+     */
+    void addWayPoints(int[] routePattern, List<mxPoint> result)
+    {
+        startAtSource();
+
+        for (int i = 0; i < routePattern.length; i++)
+        {
+            followStep(routePattern[i]);
+        }
+
+        for (int i = 0; i <= currentIndex; i++)
+        {
+            result.add(new mxPoint(wayPoints1[i][0], wayPoints1[i][1]));
+        }
+    }
+
+    private void startAtSource()
+    {
+        wayPoints1[0][0] = geo[0][0];
+        wayPoints1[0][1] = geo[0][1];
+
+        switch (dir[0])
+        {
+            case mxConstants.DIRECTION_MASK_WEST:
+                wayPoints1[0][0] -= scaledOrthBuffer;
+                wayPoints1[0][1] += constraint[0][1] * geo[0][3];
+                break;
+            case mxConstants.DIRECTION_MASK_SOUTH:
+                wayPoints1[0][0] += constraint[0][0] * geo[0][2];
+                wayPoints1[0][1] += geo[0][3] + scaledOrthBuffer;
+                break;
+            case mxConstants.DIRECTION_MASK_EAST:
+                wayPoints1[0][0] += geo[0][2] + scaledOrthBuffer;
+                wayPoints1[0][1] += constraint[0][1] * geo[0][3];
+                break;
+            case mxConstants.DIRECTION_MASK_NORTH:
+                wayPoints1[0][0] += constraint[0][0] * geo[0][2];
+                wayPoints1[0][1] -= scaledOrthBuffer;
+                break;
+        }
+
+        currentIndex = 0;
+        lastOrientation = (dir[0] & (mxConstants.DIRECTION_MASK_EAST | mxConstants.DIRECTION_MASK_WEST)) > 0 ? 0
+                : 1;
+    }
+
+    private void followStep(int step)
+    {
+        int directionIndex = rotateByQuad(step & 0xF);
+        double[] direction = dirVectors[directionIndex - 1];
+        int orientation = (directionIndex % 2 > 0) ? 0 : 1;
+
+        // Atualiza o índice atual somente se o ponto se deslocar
+        // na direção do movimento do segmento atual.
+        // Caso contrário, o mesmo ponto é deslocado até que haja
+        // uma mudança na direção do segmento.
+        if (orientation != lastOrientation)
+        {
+            startNewSegment();
+        }
+
+        moveWayPoint(step, directionIndex, direction, orientation);
+
+        if (currentIndex > 0
+                && wayPoints1[currentIndex][orientation] == wayPoints1[currentIndex - 1][orientation])
+        {
+            currentIndex--;
+        }
+        else
+        {
+            lastOrientation = orientation;
+        }
+    }
+
+    /**
+     * Rotaciona o índice desta direção de acordo com o quadrante
+     * para obter a direção real.
+     */
+    private int rotateByQuad(int nextDirection)
+    {
+        int directionIndex = nextDirection == mxConstants.DIRECTION_MASK_EAST ? 3
+                : nextDirection;
+
+        directionIndex += quad;
+
+        if (directionIndex > 4)
+        {
+            directionIndex -= 4;
+        }
+
+        return directionIndex;
+    }
+
+    /**
+     * Copia o ponto intermediário anterior para o novo ponto.
+     * Não podemos basear a nova posição no índice - 1, pois às vezes
+     * as curvas não chegam a existir e, nesse caso, precisaríamos
+     * retroceder no percurso.
+     */
+    private void startNewSegment()
+    {
+        currentIndex++;
+        wayPoints1[currentIndex][0] = wayPoints1[currentIndex - 1][0];
+        wayPoints1[currentIndex][1] = wayPoints1[currentIndex - 1][1];
+    }
+
+    private void moveWayPoint(int step, int directionIndex,
+            double[] direction, int orientation)
+    {
+        boolean tar = (step & TARGET_MASK) > 0;
+        boolean sou = (step & SOURCE_MASK) > 0;
+        boolean center = (step & CENTER_MASK) > 0;
+        int side = sideOf(step);
+
+        if ((sou || tar) && side < 9)
+        {
+            int souTar = sou ? 0 : 1;
+            double limit = terminalLimit(souTar, side, center, orientation);
+
+            pushToLimit(orientation, limit, direction[orientation]);
+        }
+        else if (center)
+        {
+            // O centro para o qual estamos nos deslocando depende
+            // da direção atual do movimento.
+            wayPoints1[currentIndex][0] += direction[0]
+                    * Math.abs(vertexSeperations[directionIndex] / 2);
+            wayPoints1[currentIndex][1] += direction[1]
+                    * Math.abs(vertexSeperations[directionIndex] / 2);
+        }
+    }
+
+    private int sideOf(int step)
+    {
+        int side = (step & SIDE_MASK) >> 5;
+        side = side << quad;
+
+        if (side > 0xF)
+        {
+            side = side >> 4;
+        }
+
+        return side;
+    }
+
+    private double terminalLimit(int souTar, int side, boolean center,
+            int orientation)
+    {
+        if (center && orientation == 0)
+        {
+            return geo[souTar][0] + constraint[souTar][0] * geo[souTar][2];
+        }
+
+        if (center)
+        {
+            return geo[souTar][1] + constraint[souTar][1] * geo[souTar][3];
+        }
+
+        return limits[souTar][side];
+    }
+
+    /**
+     * Move o ponto intermediário atual (eixo 0 = x, 1 = y) em direção
+     * ao limite, mas somente no sentido do deslocamento.
+     */
+    private void pushToLimit(int axis, double limit, double directionComponent)
+    {
+        double last = wayPoints1[currentIndex][axis];
+        double delta = (limit - last) * directionComponent;
+
+        if (delta > 0)
+        {
+            wayPoints1[currentIndex][axis] += directionComponent * delta;
+        }
+    }
+}
 }
