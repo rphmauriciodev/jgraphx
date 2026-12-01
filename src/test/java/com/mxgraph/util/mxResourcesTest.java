@@ -32,7 +32,7 @@ class mxResourcesTest
 	@Test
 	void mxResourcesResolveChaveDoBundlePadrao()
 	{
-		mxResources.add("com.mxgraph.resources.graph", Locale.ENGLISH);
+		mxResources.add("com.mxgraph.resources.graph", Locale.ROOT);
 
 		assertEquals("Nodes already connected", mxResources.get("alreadyConnected"));
 	}

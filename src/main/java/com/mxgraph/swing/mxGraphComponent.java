@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.EventObject;
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -486,12 +486,12 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	/**
 	 * Maps from cells to lists of heavyweights.
 	 */
-	protected Hashtable<Object, Component[]> components = new Hashtable<Object, Component[]>();
+	protected Map<Object, Component[]> components = new HashMap<>();
 
 	/**
 	 * Maps from cells to lists of overlays.
 	 */
-	protected Hashtable<Object, mxICellOverlay[]> overlays = new Hashtable<Object, mxICellOverlay[]>();
+	protected Map<Object, mxICellOverlay[]> overlays = new HashMap<>();
 
 	/**
 	 * Boolean flag to disable centering after the first time.
@@ -2924,7 +2924,7 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	public void updateComponents()
 	{
 		Object root = graph.getModel().getRoot();
-		Hashtable<Object, Component[]> result = updateComponents(root);
+		Map<Object, Component[]> result = updateComponents(root);
 
 		// Components now contains the mappings which are no
 		// longer used, the result contains the new mappings
@@ -2933,7 +2933,7 @@ public class mxGraphComponent extends JScrollPane implements Printable
 
 		if (!overlays.isEmpty())
 		{
-			Hashtable<Object, mxICellOverlay[]> result2 = updateCellOverlays(root);
+			Map<Object, mxICellOverlay[]> result2 = updateCellOverlays(root);
 
 			// Overlays now contains the mappings from cells which
 			// are no longer in the model, the result contains the
@@ -2947,7 +2947,7 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	/**
 	 * 
 	 */
-	public void removeAllComponents(Hashtable<Object, Component[]> map)
+	public void removeAllComponents(Map<Object, Component[]> map)
 	{
 		Iterator<Map.Entry<Object, Component[]>> it = map.entrySet().iterator();
 
@@ -2966,7 +2966,7 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	/**
 	 * 
 	 */
-	public void removeAllOverlays(Hashtable<Object, mxICellOverlay[]> map)
+	public void removeAllOverlays(Map<Object, mxICellOverlay[]> map)
 	{
 		Iterator<Map.Entry<Object, mxICellOverlay[]>> it = map.entrySet()
 				.iterator();
@@ -2986,9 +2986,9 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	/**
 	 * 
 	 */
-	public Hashtable<Object, Component[]> updateComponents(Object cell)
+	public Map<Object, Component[]> updateComponents(Object cell)
 	{
-		Hashtable<Object, Component[]> result = new Hashtable<Object, Component[]>();
+		Map<Object, Component[]> result = new HashMap<>();
 		Component[] c = components.remove(cell);
 		mxCellState state = getGraph().getView().getState(cell);
 
@@ -3048,7 +3048,7 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	public String validateGraph()
 	{
 		return validateGraph(graph.getModel().getRoot(),
-				new Hashtable<Object, Object>());
+				new HashMap<>());
 	}
 
 	/**
@@ -3063,7 +3063,7 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	 * @param context
 	 *            Object that represents the global validation state.
 	 */
-	public String validateGraph(Object cell, Hashtable<Object, Object> context)
+	public String validateGraph(Object cell, Map<Object, Object> context)
 	{
 		mxIGraphModel model = graph.getModel();
 		mxGraphView view = graph.getView();
@@ -3073,11 +3073,11 @@ public class mxGraphComponent extends JScrollPane implements Printable
 		for (int i = 0; i < childCount; i++)
 		{
 			Object tmp = model.getChildAt(cell, i);
-			Hashtable<Object, Object> ctx = context;
+			Map<Object, Object> ctx = context;
 
 			if (graph.isValidRoot(tmp))
 			{
-				ctx = new Hashtable<Object, Object>();
+				ctx = new HashMap<>();
 			}
 
 			String warn = validateGraph(tmp, ctx);
@@ -3450,9 +3450,9 @@ public class mxGraphComponent extends JScrollPane implements Printable
 	 * then its overlays are temporarly removed from the rendering control, but
 	 * kept in the result.
 	 */
-	public Hashtable<Object, mxICellOverlay[]> updateCellOverlays(Object cell)
+	public Map<Object, mxICellOverlay[]> updateCellOverlays(Object cell)
 	{
-		Hashtable<Object, mxICellOverlay[]> result = new Hashtable<Object, mxICellOverlay[]>();
+		Map<Object, mxICellOverlay[]> result = new HashMap<>();
 		mxICellOverlay[] c = overlays.remove(cell);
 		mxCellState state = getGraph().getView().getState(cell);
 

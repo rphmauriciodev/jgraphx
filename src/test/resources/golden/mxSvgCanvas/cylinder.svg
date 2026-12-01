@@ -1,0 +1,6 @@
+<svg height="150" version="1.1" viewBox="0 0 200 150" width="200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g>
+    <path d=" M 10 32.0 C 10 16.0 110 16.0 110 32.0 L 110 68.0 C 110 84.0 10 84.0 10 68.0 Z" fill="#C3D9FF" stroke="#6482B9" stroke-width="1.0"/>
+    <path d="M 10 32.0 C 10 44.0 110 44.0 110 32.0" fill="none" stroke="#6482B9" stroke-width="1.0"/>
+  </g>
+</svg>

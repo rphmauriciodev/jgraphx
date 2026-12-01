@@ -10,7 +10,6 @@ import java.lang.reflect.Modifier;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
@@ -132,12 +131,12 @@ public class mxObjectCodec
 
 		if (mapping == null)
 		{
-			mapping = new Hashtable<String, String>();
+			mapping = new HashMap<>();
 		}
 
 		this.mapping = mapping;
 
-		reverse = new Hashtable<String, String>();
+		reverse = new HashMap<>();
 		Iterator<Map.Entry<String, String>> it = mapping.entrySet().iterator();
 
 		while (it.hasNext())
@@ -199,7 +198,7 @@ public class mxObjectCodec
 			}
 			else
 			{
-				obj = template.getClass().newInstance();
+				obj = template.getClass().getDeclaredConstructor().newInstance();
 			}
 
 			// Special case: Check if the collection
@@ -222,15 +221,11 @@ public class mxObjectCodec
 				if (node != null && node instanceof Element
 						&& ((Element) node).hasAttribute("as"))
 				{
-					obj = new Hashtable<Object, Object>();
+					obj = new HashMap<>();
 				}
 			}
 		}
-		catch (InstantiationException e)
-		{
-			log.log(Level.FINEST, "Failed to clone the template", e);
-		}
-		catch (IllegalAccessException e)
+		catch (ReflectiveOperationException e)
 		{
 			log.log(Level.FINEST, "Failed to clone the template", e);
 		}
@@ -750,7 +745,7 @@ public class mxObjectCodec
 			{
 				if (accessors == null)
 				{
-					accessors = new Hashtable<String, Method>();
+					accessors = new HashMap<>();
 				}
 
 				accessors.put(name, method);

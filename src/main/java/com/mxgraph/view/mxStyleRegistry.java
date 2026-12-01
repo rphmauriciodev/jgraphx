@@ -3,9 +3,9 @@
  */
 package com.mxgraph.view;
 
-import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.mxgraph.util.mxConstants;
 
@@ -19,7 +19,7 @@ public class mxStyleRegistry
 	/**
 	 * Maps from strings to objects.
 	 */
-	protected static Map<String, Object> values = new Hashtable<String, Object>();
+	protected static Map<String, Object> values = new ConcurrentHashMap<>();
 
 	// Registers the known object styles
 	static

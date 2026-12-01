@@ -1,0 +1,6 @@
+# Comparacao byte-a-byte entre saida antes e depois da refatoracao (21 casos + caminhos de erro):
+1598d92efddceaebe684bc7acf774350d436037df85855a58435a8440e853882  evidences/refatoracao-2-analyze-graph/02-antes-saida-21-casos.log
+1598d92efddceaebe684bc7acf774350d436037df85855a58435a8440e853882  evidences/refatoracao-2-analyze-graph/04-depois-saida-21-casos.log
+
+# diff -u 02-antes-saida-21-casos.log 04-depois-saida-21-casos.log:
+diff_exit_code=0

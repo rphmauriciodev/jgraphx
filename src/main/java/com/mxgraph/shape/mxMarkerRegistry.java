@@ -4,8 +4,8 @@ import java.awt.Polygon;
 import java.awt.Shape;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
-import java.util.Hashtable;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.mxgraph.canvas.mxGraphics2DCanvas;
 import com.mxgraph.util.mxConstants;
@@ -18,7 +18,7 @@ public class mxMarkerRegistry
 	/**
 	 * 
 	 */
-	protected static Map<String, mxIMarker> markers = new Hashtable<String, mxIMarker>();
+	protected static Map<String, mxIMarker> markers = new ConcurrentHashMap<>();
 
 	static
 	{

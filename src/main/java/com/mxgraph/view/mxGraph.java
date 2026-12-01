@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
@@ -5277,9 +5276,9 @@ public class mxGraph extends mxEventSource
 	 * cell and validation context. This implementation returns null.
 	 * 
 	 * @param cell Cell that represents the cell to validate.
-	 * @param context Hashtable that represents the global validation state.
+	 * @param context Map that represents the global validation state.
 	 */
-	public String validateCell(Object cell, Hashtable<Object, Object> context)
+	public String validateCell(Object cell, Map<Object, Object> context)
 	{
 		return null;
 	}

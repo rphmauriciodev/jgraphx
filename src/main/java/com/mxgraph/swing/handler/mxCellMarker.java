@@ -3,6 +3,8 @@
  */
 package com.mxgraph.swing.handler;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
@@ -77,7 +79,7 @@ import com.mxgraph.view.mxGraphView;
  *       if (state != null)
  *       {
  *         lastStyle = state.getStyle();
- *         state.setStyle(new Hashtable<String, Object>(state.getStyle()));
+ *         state.setStyle(new HashMap<>(state.getStyle()));
  *         state.getStyle().put("strokeColor", "#00ff00");
  *         state.getStyle().put("fontColor", "#00ff00");
  *         state.getStyle().put("strokeWidth", "3");
