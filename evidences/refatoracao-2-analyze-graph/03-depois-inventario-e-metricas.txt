@@ -1,0 +1,28 @@
+# Estado depois da refatoracao (JDK 21 / --release 17)
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
+
+# git diff --stat:
+ .../examples/swing/editor/EditorMenuBar.java       | 350 ++-------------------
+ .../java/com/mxgraph/util/mxResourcesTest.java     |   2 +-
+ 2 files changed, 25 insertions(+), 327 deletions(-)
+
+# Arquivos novos em examples/com/mxgraph/examples/swing/editor/:
+   21 examples/com/mxgraph/examples/swing/editor/GraphAnalysisStrategy.java
+  520 examples/com/mxgraph/examples/swing/editor/GraphAnalysisStrategies.java
+  933 examples/com/mxgraph/examples/swing/editor/EditorMenuBar.java
+ 1474 total
+
+# Pontos de decisao em AnalyzeGraph (depois):
+29:			if (!(e.getSource() instanceof mxGraphComponent))
+51:			if (result != null)
+
+# Compilacao de examples/ com javac --release 17:
+examples/com/mxgraph/examples/swing/editor/JTableRenderer.java:304: warning: [removal] Boolean(boolean) in Boolean has been deprecated and marked for removal
+				data[i][0] = new Boolean(false);
+				             ^
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 warning
+javac_exit_code=0
