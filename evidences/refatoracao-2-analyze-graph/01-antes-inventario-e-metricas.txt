@@ -1,0 +1,61 @@
+# Commit base (antes): 5bfeb73e5a7e348d2effafde5997bafa440156ce
+# Arquivo: examples/com/mxgraph/examples/swing/editor/EditorMenuBar.java
+# Linhas totais do arquivo: 1235
+# Linhas da classe AnalyzeGraph (885-1235): 351
+# Linhas de actionPerformed (908-1234): 327
+
+# Valores no enum AnalyzeType (21):
+	public enum AnalyzeType
+	{
+		IS_CONNECTED, IS_SIMPLE, IS_CYCLIC_DIRECTED, IS_CYCLIC_UNDIRECTED, COMPLEMENTARY, REGULARITY, COMPONENTS, MAKE_CONNECTED, MAKE_SIMPLE, IS_TREE, ONE_SPANNING_TREE, IS_DIRECTED, GET_CUT_VERTEXES, GET_CUT_EDGES, GET_SOURCES, GET_SINKS, PLANARITY, IS_BICONNECTED, GET_BICONNECTED, SPANNING_TREE, FLOYD_ROY_WARSHALL
+	}
+
+# Pontos de decisao em actionPerformed (1 base + 48 desvios = CCN 49):
+3:			if (e.getSource() instanceof mxGraphComponent)
+9:				if (analyzeType == AnalyzeType.IS_CONNECTED)
+13:					if (isConnected)
+22:				else if (analyzeType == AnalyzeType.IS_SIMPLE)
+26:					if (isSimple)
+35:				else if (analyzeType == AnalyzeType.IS_CYCLIC_DIRECTED)
+39:					if (isCyclicDirected)
+48:				else if (analyzeType == AnalyzeType.IS_CYCLIC_UNDIRECTED)
+52:					if (isCyclicUndirected)
+61:				else if (analyzeType == AnalyzeType.COMPLEMENTARY)
+70:				else if (analyzeType == AnalyzeType.REGULARITY)
+77:					catch (StructuralException e1)
+82:				else if (analyzeType == AnalyzeType.COMPONENTS)
+87:					for (int i = 0; i < components.length; i++)
+91:						for (int j = 0; j < components[i].length; j++)
+102:				else if (analyzeType == AnalyzeType.MAKE_CONNECTED)
+106:					if (!mxGraphStructure.isConnected(aGraph))
+114:				else if (analyzeType == AnalyzeType.MAKE_SIMPLE)
+118:				else if (analyzeType == AnalyzeType.IS_TREE)
+122:					if (isTree)
+131:				else if (analyzeType == AnalyzeType.ONE_SPANNING_TREE)
+140:					catch (StructuralException e1)
+145:				else if (analyzeType == AnalyzeType.IS_DIRECTED)
+149:					if (isDirected)
+158:				else if (analyzeType == AnalyzeType.GET_CUT_VERTEXES)
+165:					for (int i = 0; i < cutVertices.length; i++)
+172:				else if (analyzeType == AnalyzeType.GET_CUT_EDGES)
+179:					for (int i = 0; i < cutEdges.length; i++)
+187:				else if (analyzeType == AnalyzeType.GET_SOURCES)
+195:						for (int i = 0; i < sourceVertices.length; i++)
+202:					catch (StructuralException e1)
+207:				else if (analyzeType == AnalyzeType.GET_SINKS)
+215:						for (int i = 0; i < sinkVertices.length; i++)
+222:					catch (StructuralException e1)
+227:				else if (analyzeType == AnalyzeType.PLANARITY)
+231:				else if (analyzeType == AnalyzeType.IS_BICONNECTED)
+235:					if (isBiconnected)
+244:				else if (analyzeType == AnalyzeType.GET_BICONNECTED)
+248:				else if (analyzeType == AnalyzeType.SPANNING_TREE)
+252:				else if (analyzeType == AnalyzeType.FLOYD_ROY_WARSHALL)
+267:						for (int i = 0; i < vertexNum; i++)
+271:							for (int j = 0; j < vertexNum; j++)
+284:						for (int i = 0; i < vertexNum; i++)
+288:							for (int j = 0; j < vertexNum; j++)
+290:								if (paths[i][j] != null)
+309:							for (int i = 0; i < path.length; i++)
+316:						catch (StructuralException e1)
+321:					catch (StructuralException e2)
